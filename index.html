@@ -1,1 +1,1283 @@
 <!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Missioni Fotografiche - 18° Compleanno</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Cinzel & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        partyBlack: '#0A0A0A',
+                        partyCard: '#141414',
+                        partyGold: '#D4AF37',
+                        partyGoldLight: '#F3E5AB',
+                        partyYellow: '#FFD700',
+                    },
+                    fontFamily: {
+                        serif: ['Cinzel', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0A0A0A;
+            color: #F9F6EE;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.15) 0%, rgba(10, 10, 10, 1) 70%);
+            min-height: 100vh;
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #FFD700 0%, #D4AF37 50%, #FFF3B0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gold-gradient-bg {
+            background: linear-gradient(135deg, #D4AF37 0%, #FFD700 50%, #B8860B 100%);
+        }
+
+        .gold-border-glow {
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.12);
+        }
+
+        .envelope-wrapper {
+            perspective: 1000px;
+            width: 100%;
+            max-width: 340px;
+            height: 220px;
+            margin: 0 auto;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .envelope {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            background: linear-gradient(145deg, #1a1a1a, #0f0f0f);
+            border: 2px solid #D4AF37;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8), 0 0 25px rgba(212, 175, 55, 0.25);
+            transition: transform 0.3s ease;
+        }
+
+        .envelope:hover {
+            transform: translateY(-4px);
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 115px;
+            background: linear-gradient(180deg, #242014 0%, #16140e 100%);
+            clip-path: polygon(0 0, 50% 100%, 100% 0);
+            border-top: 2px solid #FFD700;
+            transform-origin: top center;
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.3s;
+            z-index: 30;
+        }
+
+        .envelope-pocket {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #171717 0%, #0d0d0d 100%);
+            clip-path: polygon(0 100%, 0 35%, 50% 75%, 100% 35%, 100% 100%);
+            border-radius: 0 0 10px 10px;
+            z-index: 20;
+            pointer-events: none;
+        }
+
+        .envelope-lines {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top right, transparent 49.5%, rgba(212, 175, 55, 0.4) 50%, transparent 50.5%),
+                        linear-gradient(to top left, transparent 49.5%, rgba(212, 175, 55, 0.4) 50%, transparent 50.5%);
+            z-index: 21;
+            pointer-events: none;
+        }
+
+        .wax-seal {
+            position: absolute;
+            top: 92px;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #FFD700, #B8860B);
+            border: 3px solid #FFF3B0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.7), 0 0 15px rgba(255, 215, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cinzel', serif;
+            font-weight: 800;
+            font-size: 1.25rem;
+            color: #0A0A0A;
+            z-index: 40;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .letter-preview {
+            position: absolute;
+            bottom: 12px;
+            left: 5%;
+            width: 90%;
+            height: 80%;
+            background: #FFFDF7;
+            border: 2px solid #D4AF37;
+            border-radius: 8px;
+            z-index: 10;
+            transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0A0A0A;
+            font-weight: 700;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .envelope-wrapper.open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 5;
+        }
+
+        .envelope-wrapper.open .wax-seal {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.5);
+            pointer-events: none;
+        }
+
+        .envelope-wrapper.open .letter-preview {
+            transform: translateY(-45px);
+        }
+
+        @keyframes slideUpCard {
+            0% {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .mission-card-reveal {
+            animation: slideUpCard 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0A0A0A;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4AF37;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen selection:bg-partyYellow selection:text-partyBlack">
+
+    <header class="sticky top-0 z-50 bg-partyBlack/90 backdrop-blur-md border-b border-partyGold/30 px-4 py-3">
+        <div class="max-w-lg mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-full gold-gradient-bg flex items-center justify-center text-partyBlack font-serif font-extrabold text-base shadow-md">
+                    18
+                </div>
+                <div>
+                    <h1 class="font-serif text-sm sm:text-base font-bold gold-gradient-text tracking-wider leading-tight">
+                        MISSIONI 18°
+                    </h1>
+                    <p id="header-guest-badge" class="text-[11px] text-gray-400">
+                        Seleziona il tuo nome
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button onclick="openLeaderboardModal()" class="px-3 py-1.5 rounded-full bg-partyCard border border-partyGold/50 text-partyYellow text-xs font-semibold flex items-center gap-1.5 hover:bg-partyGold/20 transition active:scale-95">
+                    <i class="fa-solid fa-trophy"></i>
+                    <span>Classifica</span>
+                </button>
+                <button id="btn-logout" onclick="logoutGuest()" class="hidden p-2 rounded-full bg-partyCard border border-white/10 text-gray-400 hover:text-white text-xs transition" title="Cambia invitato">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 w-full max-w-lg mx-auto px-4 py-6 flex flex-col justify-center">
+
+        <section id="screen-login" class="space-y-6">
+            <div class="text-center space-y-2">
+                <span class="inline-block px-3 py-1 rounded-full bg-partyGold/15 border border-partyGold/40 text-partyYellow text-xs font-semibold uppercase tracking-widest">
+                    Benvenuti alla Festa
+                </span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white">
+                    Chi sei tra gli <span class="gold-gradient-text">Invitati</span>?
+                </h2>
+                <p class="text-sm text-gray-300 max-w-sm mx-auto">
+                    Scegli il tuo nome dalla lista per aprire la tua busta segreta e scoprire le tue 7 missioni fotografiche!
+                </p>
+            </div>
+
+            <div class="relative">
+                <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-partyGold/70 text-sm"></i>
+                <input 
+                    type="text" 
+                    id="guest-search" 
+                    placeholder="Cerca il tuo nome..." 
+                    oninput="filterGuestList()"
+                    class="w-full bg-partyCard border border-partyGold/40 rounded-xl pl-10 pr-4 py-3 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-partyYellow transition"
+                >
+            </div>
+
+            <div id="guest-grid" class="grid grid-cols-2 gap-2.5 max-h-[52vh] overflow-y-auto pr-1">
+            </div>
+        </section>
+
+        <section id="screen-mission" class="hidden space-y-6">
+            <div class="bg-partyCard gold-border-glow rounded-2xl p-4 space-y-2.5">
+                <div class="flex justify-between items-center text-xs">
+                    <span class="text-gray-300 font-medium">
+                        Invitato: <strong id="mission-guest-name" class="text-partyYellow">---</strong>
+                    </span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-partyGold/20 text-partyGold font-bold">
+                        Missione <span id="mission-number">1</span> di 7
+                    </span>
+                </div>
+                <div id="progress-bars" class="grid grid-cols-7 gap-1.5">
+                </div>
+                <div class="flex justify-between items-center text-[11px] text-gray-400 pt-0.5">
+                    <span>Punteggio totale attuale:</span>
+                    <span class="text-partyYellow font-bold text-sm"><span id="current-total-score">0</span> pt</span>
+                </div>
+            </div>
+
+            <div id="envelope-stage" class="py-4 text-center space-y-5">
+                <p class="text-sm text-partyGoldLight font-medium animate-pulse">
+                    <i class="fa-solid fa-hand-pointer mr-1.5 text-partyYellow"></i>
+                    Tocca il sigillo dorato per aprire la busta!
+                </p>
+
+                <div id="envelope-element" class="envelope-wrapper" onclick="openEnvelope()">
+                    <div class="envelope">
+                        <div class="envelope-flap"></div>
+                        <div class="letter-preview">
+                            <span class="font-serif text-xs uppercase tracking-widest text-partyGold">Missione Segreta</span>
+                        </div>
+                        <div class="envelope-pocket"></div>
+                        <div class="envelope-lines"></div>
+                        <div class="wax-seal">18</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="card-stage" class="hidden mission-card-reveal space-y-5">
+                <div class="relative bg-[#FFFDF5] text-partyBlack rounded-2xl p-6 border-2 border-partyGold shadow-[0_10px_40px_rgba(212,175,55,0.3)]">
+                    <div class="absolute top-2.5 left-2.5 w-4 h-4 border-t-2 border-l-2 border-partyGold"></div>
+                    <div class="absolute top-2.5 right-2.5 w-4 h-4 border-t-2 border-r-2 border-partyGold"></div>
+                    <div class="absolute bottom-2.5 left-2.5 w-4 h-4 border-b-2 border-l-2 border-partyGold"></div>
+                    <div class="absolute bottom-2.5 right-2.5 w-4 h-4 border-b-2 border-r-2 border-partyGold"></div>
+
+                    <div class="text-center space-y-3">
+                        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-partyBlack text-partyYellow text-[11px] font-bold uppercase tracking-widest">
+                            <i class="fa-solid fa-camera"></i>
+                            <span>Obiettivo #<span id="card-mission-idx">1</span></span>
+                        </div>
+                        
+                        <h3 id="mission-text" class="font-serif text-lg sm:text-xl font-bold text-partyBlack leading-snug">
+                            Caricamento missione...
+                        </h3>
+                        
+                        <p class="text-xs text-gray-600 italic">
+                            Scatta la foto richiesta: l'AI valuterà da 1 a 10 quanto sei stato fedele alla missione!
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-partyCard gold-border-glow rounded-2xl p-4 space-y-4">
+                    <input 
+                        type="file" 
+                        id="photo-input" 
+                        accept="image/*" 
+                        capture="environment" 
+                        class="hidden" 
+                        onchange="handlePhotoSelected(event)"
+                    >
+
+                    <div id="photo-preview-container" class="hidden relative rounded-xl overflow-hidden border border-partyGold/50 bg-black">
+                        <img id="photo-preview" src="" alt="Anteprima foto" class="w-full max-h-72 object-contain mx-auto">
+                        <button onclick="triggerCamera()" class="absolute bottom-3 right-3 bg-partyBlack/80 text-partyYellow border border-partyGold/60 px-3 py-1.5 rounded-lg text-xs font-semibold backdrop-blur-sm">
+                            <i class="fa-solid fa-rotate-right mr-1"></i> Rifai foto
+                        </button>
+                    </div>
+
+                    <button id="btn-take-photo" onclick="triggerCamera()" class="w-full py-4 px-5 rounded-xl gold-gradient-bg text-partyBlack font-bold text-base shadow-lg flex items-center justify-center gap-2.5 hover:brightness-110 transition active:scale-[0.98]">
+                        <i class="fa-solid fa-camera text-xl"></i>
+                        <span>SCATTA LA FOTO</span>
+                    </button>
+
+                    <button id="btn-submit-photo" onclick="evaluatePhotoWithAI()" class="hidden w-full py-4 px-5 rounded-xl bg-partyYellow text-partyBlack font-extrabold text-base shadow-[0_0_20px_rgba(255,215,0,0.4)] flex items-center justify-center gap-2.5 hover:brightness-105 transition active:scale-[0.98]">
+                        <i class="fa-solid fa-wand-magic-sparkles text-lg"></i>
+                        <span>INVIA PER IL PUNTEGGIO AI</span>
+                    </button>
+
+                    <div id="ai-loading" class="hidden py-6 text-center space-y-3">
+                        <div class="w-12 h-12 border-4 border-partyGold/30 border-t-partyYellow rounded-full animate-spin mx-auto"></div>
+                        <p class="text-sm font-semibold text-partyYellow">Il Giudice AI sta esaminando la foto...</p>
+                        <p class="text-xs text-gray-400">Verifica creatività e aderenza alla missione in corso</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="screen-result" class="hidden space-y-6 mission-card-reveal">
+            <div class="bg-partyCard border-2 border-partyYellow rounded-2xl p-6 text-center space-y-4 shadow-[0_0_35px_rgba(255,215,0,0.2)]">
+                <span class="inline-block px-3 py-1 rounded-full bg-partyYellow/20 text-partyYellow text-xs font-bold uppercase tracking-wider">
+                    Verdetto del Giudice AI
+                </span>
+
+                <div class="py-1">
+                    <div class="text-5xl sm:text-6xl font-serif font-extrabold gold-gradient-text drop-shadow">
+                        <span id="result-score">0</span><span class="text-2xl text-partyGold">/10</span>
+                    </div>
+                    <p class="text-xs text-gray-400 mt-1">Punti guadagnati in questa missione</p>
+                </div>
+
+                <div class="bg-black/60 border border-partyGold/30 rounded-xl p-3.5">
+                    <p id="result-comment" class="text-sm text-partyGoldLight italic leading-relaxed">
+                        "Ottimo scatto!"
+                    </p>
+                </div>
+
+                <button id="btn-next-mission" onclick="goToNextMission()" class="w-full py-4 px-6 rounded-xl gold-gradient-bg text-partyBlack font-extrabold text-base shadow-lg flex items-center justify-center gap-2 hover:brightness-110 transition active:scale-[0.98]">
+                    <span>PROSSIMA MISSIONE</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <div class="bg-partyCard gold-border-glow rounded-2xl p-4 space-y-3">
+                <div class="flex items-center justify-between border-b border-partyGold/20 pb-2.5">
+                    <h3 class="font-serif text-base font-bold text-partyYellow flex items-center gap-2">
+                        <i class="fa-solid fa-crown"></i>
+                        <span>Classifica Live della Festa</span>
+                    </h3>
+                    <span class="text-[11px] text-gray-400">34 Invitati</span>
+                </div>
+                <div id="inline-leaderboard-list" class="space-y-2 max-h-64 overflow-y-auto pr-1">
+                </div>
+            </div>
+        </section>
+
+        <section id="screen-completed" class="hidden space-y-6 text-center mission-card-reveal">
+            <div class="bg-partyCard border-2 border-partyGold rounded-2xl p-6 space-y-4 shadow-[0_0_40px_rgba(212,175,55,0.25)]">
+                <div class="w-16 h-16 rounded-full gold-gradient-bg text-partyBlack flex items-center justify-center text-3xl mx-auto shadow-lg">
+                    <i class="fa-solid fa-champagne-glasses"></i>
+                </div>
+                <h2 class="font-serif text-2xl font-bold gold-gradient-text">
+                    Missioni Completate!
+                </h2>
+                <p class="text-sm text-gray-300">
+                    Complimenti <strong id="completed-guest-name" class="text-partyYellow">---</strong>, hai portato a termine tutte e 7 le tue missioni fotografiche!
+                </p>
+                <div class="bg-black/70 border border-partyGold/40 rounded-xl py-4 px-3">
+                    <span class="text-xs text-gray-400 uppercase tracking-wider block">Il tuo punteggio finale</span>
+                    <span id="completed-total-score" class="font-serif text-4xl font-extrabold text-partyYellow">0</span>
+                    <span class="text-sm text-partyGold font-bold"> / 70 pt</span>
+                </div>
+                <p class="text-xs text-gray-400">
+                    Tieni d'occhio la classifica qui sotto fino a fine serata per scoprire chi vincerà!
+                </p>
+            </div>
+
+            <div class="bg-partyCard gold-border-glow rounded-2xl p-4 space-y-3 text-left">
+                <h3 class="font-serif text-base font-bold text-partyYellow flex items-center gap-2 border-b border-partyGold/20 pb-2">
+                    <i class="fa-solid fa-trophy"></i>
+                    <span>Classifica Generale</span>
+                </h3>
+                <div id="completed-leaderboard-list" class="space-y-2 max-h-72 overflow-y-auto pr-1">
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="py-4 px-4 text-center border-t border-white/5 text-[11px] text-gray-500">
+        <div class="max-w-lg mx-auto flex items-center justify-between">
+            <span>18° Compleanno • Photo Challenge</span>
+            <button onclick="openHostModal()" class="text-partyGold/70 hover:text-partyYellow underline transition">
+                Area Festeggiato
+            </button>
+        </div>
+    </footer>
+
+    <div id="modal-leaderboard" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-partyCard border border-partyGold rounded-2xl w-full max-w-md max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
+            <div class="p-4 border-b border-partyGold/30 flex items-center justify-between bg-black/40">
+                <h3 class="font-serif text-lg font-bold gold-gradient-text flex items-center gap-2">
+                    <i class="fa-solid fa-trophy text-partyYellow"></i>
+                    <span>Classifica Live (34 Invitati)</span>
+                </h3>
+                <button onclick="closeLeaderboardModal()" class="w-8 h-8 rounded-full bg-white/10 text-gray-300 hover:text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="modal-leaderboard-list" class="p-4 overflow-y-auto space-y-2 flex-1">
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-host" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-partyCard border border-partyGold rounded-2xl w-full max-w-md p-5 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-partyGold/30 pb-3">
+                <h3 class="font-serif text-lg font-bold text-partyYellow">Area Festeggiato</h3>
+                <button onclick="closeHostModal()" class="w-8 h-8 rounded-full bg-white/10 text-gray-300 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div id="host-pin-box" class="space-y-3">
+                <p class="text-xs text-gray-300">Inserisci il PIN del festeggiato (predefinito: <code class="text-partyYellow">1818</code>) per gestire la classifica.</p>
+                <input type="password" id="host-pin-input" placeholder="PIN (es. 1818)" class="w-full bg-black border border-partyGold/50 rounded-xl px-4 py-2.5 text-white text-center tracking-widest">
+                <button onclick="verifyHostPin()" class="w-full py-2.5 rounded-xl gold-gradient-bg text-partyBlack font-bold text-sm">
+                    Accedi
+                </button>
+            </div>
+
+            <div id="host-controls" class="hidden space-y-4">
+                <div class="bg-black/50 p-3 rounded-xl border border-partyGold/20 text-xs space-y-1 text-gray-300">
+                    <p><i class="fa-solid fa-circle-info text-partyYellow mr-1"></i> Puoi azzerare i punteggi prima dell'inizio della festa se hai fatto delle prove.</p>
+                </div>
+                <button onclick="resetAllScores()" class="w-full py-3 rounded-xl bg-red-900/60 border border-red-500/50 text-red-200 font-bold text-xs hover:bg-red-800/70 transition">
+                    <i class="fa-solid fa-trash-can mr-1.5"></i> AZZERA TUTTI I PUNTEGGI (RESET PROVE)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-box" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-partyBlack border border-partyYellow text-white px-4 py-3 rounded-xl shadow-2xl text-xs font-medium flex items-center gap-2.5 max-w-[90vw]">
+        <i id="toast-icon" class="fa-solid fa-circle-exclamation text-partyYellow text-base"></i>
+        <span id="toast-msg">Messaggio</span>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const GUEST_MISSIONS = {
+            "Cristiana": [
+                "Scatta un selfie con il festeggiato mentre fate entrambi una faccia buffa!",
+                "Missione 2 per Cristiana: [Inserisci qui la seconda missione]",
+                "Missione 3 per Cristiana: [Inserisci qui la terza missione]",
+                "Missione 4 per Cristiana: [Inserisci qui la quarta missione]",
+                "Missione 5 per Cristiana: [Inserisci qui la quinta missione]",
+                "Missione 6 per Cristiana: [Inserisci qui la sesta missione]",
+                "Missione 7 per Cristiana: [Inserisci qui la settima missione]"
+            ],
+            "Mauro": [
+                "Fotografa un brindisi epico con almeno 4 bicchieri alzati!",
+                "Missione 2 per Mauro: [Inserisci qui la seconda missione]",
+                "Missione 3 per Mauro: [Inserisci qui la terza missione]",
+                "Missione 4 per Mauro: [Inserisci qui la quarta missione]",
+                "Missione 5 per Mauro: [Inserisci qui la quinta missione]",
+                "Missione 6 per Mauro: [Inserisci qui la sesta missione]",
+                "Missione 7 per Mauro: [Inserisci qui la settima missione]"
+            ],
+            "Giulia": [
+                "Scatta una foto di gruppo con almeno 5 persone che saltano contemporaneamente!",
+                "Missione 2 per Giulia: [Inserisci qui la seconda missione]",
+                "Missione 3 per Giulia: [Inserisci qui la terza missione]",
+                "Missione 4 per Giulia: [Inserisci qui la quarta missione]",
+                "Missione 5 per Giulia: [Inserisci qui la quinta missione]",
+                "Missione 6 per Giulia: [Inserisci qui la sesta missione]",
+                "Missione 7 per Giulia: [Inserisci qui la settima missione]"
+            ],
+            "Noemi": [
+                "Missione 1 per Noemi: [Inserisci qui la prima missione]",
+                "Missione 2 per Noemi: [Inserisci qui la seconda missione]",
+                "Missione 3 per Noemi: [Inserisci qui la terza missione]",
+                "Missione 4 per Noemi: [Inserisci qui la quarta missione]",
+                "Missione 5 per Noemi: [Inserisci qui la quinta missione]",
+                "Missione 6 per Noemi: [Inserisci qui la sesta missione]",
+                "Missione 7 per Noemi: [Inserisci qui la settima missione]"
+            ],
+            "Ester": [
+                "Missione 1 per Ester: [Inserisci qui la prima missione]",
+                "Missione 2 per Ester: [Inserisci qui la seconda missione]",
+                "Missione 3 per Ester: [Inserisci qui la terza missione]",
+                "Missione 4 per Ester: [Inserisci qui la quarta missione]",
+                "Missione 5 per Ester: [Inserisci qui la quinta missione]",
+                "Missione 6 per Ester: [Inserisci qui la sesta missione]",
+                "Missione 7 per Ester: [Inserisci qui la settima missione]"
+            ],
+            "Filippo": [
+                "Missione 1 per Filippo: [Inserisci qui la prima missione]",
+                "Missione 2 per Filippo: [Inserisci qui la seconda missione]",
+                "Missione 3 per Filippo: [Inserisci qui la terza missione]",
+                "Missione 4 per Filippo: [Inserisci qui la quarta missione]",
+                "Missione 5 per Filippo: [Inserisci qui la quinta missione]",
+                "Missione 6 per Filippo: [Inserisci qui la sesta missione]",
+                "Missione 7 per Filippo: [Inserisci qui la settima missione]"
+            ],
+            "Marco (1)": [
+                "Missione 1 per Marco (1): [Inserisci qui la prima missione]",
+                "Missione 2 per Marco (1): [Inserisci qui la seconda missione]",
+                "Missione 3 per Marco (1): [Inserisci qui la terza missione]",
+                "Missione 4 per Marco (1): [Inserisci qui la quarta missione]",
+                "Missione 5 per Marco (1): [Inserisci qui la quinta missione]",
+                "Missione 6 per Marco (1): [Inserisci qui la sesta missione]",
+                "Missione 7 per Marco (1): [Inserisci qui la settima missione]"
+            ],
+            "Giorgia": [
+                "Missione 1 per Giorgia: [Inserisci qui la prima missione]",
+                "Missione 2 per Giorgia: [Inserisci qui la seconda missione]",
+                "Missione 3 per Giorgia: [Inserisci qui la terza missione]",
+                "Missione 4 per Giorgia: [Inserisci qui la quarta missione]",
+                "Missione 5 per Giorgia: [Inserisci qui la quinta missione]",
+                "Missione 6 per Giorgia: [Inserisci qui la sesta missione]",
+                "Missione 7 per Giorgia: [Inserisci qui la settima missione]"
+            ],
+            "Michelle": [
+                "Missione 1 per Michelle: [Inserisci qui la prima missione]",
+                "Missione 2 per Michelle: [Inserisci qui la seconda missione]",
+                "Missione 3 per Michelle: [Inserisci qui la terza missione]",
+                "Missione 4 per Michelle: [Inserisci qui la quarta missione]",
+                "Missione 5 per Michelle: [Inserisci qui la quinta missione]",
+                "Missione 6 per Michelle: [Inserisci qui la sesta missione]",
+                "Missione 7 per Michelle: [Inserisci qui la settima missione]"
+            ],
+            "Carmelo": [
+                "Missione 1 per Carmelo: [Inserisci qui la prima missione]",
+                "Missione 2 per Carmelo: [Inserisci qui la seconda missione]",
+                "Missione 3 per Carmelo: [Inserisci qui la terza missione]",
+                "Missione 4 per Carmelo: [Inserisci qui la quarta missione]",
+                "Missione 5 per Carmelo: [Inserisci qui la quinta missione]",
+                "Missione 6 per Carmelo: [Inserisci qui la sesta missione]",
+                "Missione 7 per Carmelo: [Inserisci qui la settima missione]"
+            ],
+            "Elena": [
+                "Missione 1 per Elena: [Inserisci qui la prima missione]",
+                "Missione 2 per Elena: [Inserisci qui la seconda missione]",
+                "Missione 3 per Elena: [Inserisci qui la terza missione]",
+                "Missione 4 per Elena: [Inserisci qui la quarta missione]",
+                "Missione 5 per Elena: [Inserisci qui la quinta missione]",
+                "Missione 6 per Elena: [Inserisci qui la sesta missione]",
+                "Missione 7 per Elena: [Inserisci qui la settima missione]"
+            ],
+            "Daniele": [
+                "Missione 1 per Daniele: [Inserisci qui la prima missione]",
+                "Missione 2 per Daniele: [Inserisci qui la seconda missione]",
+                "Missione 3 per Daniele: [Inserisci qui la terza missione]",
+                "Missione 4 per Daniele: [Inserisci qui la quarta missione]",
+                "Missione 5 per Daniele: [Inserisci qui la quinta missione]",
+                "Missione 6 per Daniele: [Inserisci qui la sesta missione]",
+                "Missione 7 per Daniele: [Inserisci qui la settima missione]"
+            ],
+            "Mattia": [
+                "Missione 1 per Mattia: [Inserisci qui la prima missione]",
+                "Missione 2 per Mattia: [Inserisci qui la seconda missione]",
+                "Missione 3 per Mattia: [Inserisci qui la terza missione]",
+                "Missione 4 per Mattia: [Inserisci qui la quarta missione]",
+                "Missione 5 per Mattia: [Inserisci qui la quinta missione]",
+                "Missione 6 per Mattia: [Inserisci qui la sesta missione]",
+                "Missione 7 per Mattia: [Inserisci qui la settima missione]"
+            ],
+            "Aurora": [
+                "Missione 1 per Aurora: [Inserisci qui la prima missione]",
+                "Missione 2 per Aurora: [Inserisci qui la seconda missione]",
+                "Missione 3 per Aurora: [Inserisci qui la terza missione]",
+                "Missione 4 per Aurora: [Inserisci qui la quarta missione]",
+                "Missione 5 per Aurora: [Inserisci qui la quinta missione]",
+                "Missione 6 per Aurora: [Inserisci qui la sesta missione]",
+                "Missione 7 per Aurora: [Inserisci qui la settima missione]"
+            ],
+            "Marco (2)": [
+                "Missione 1 per Marco (2): [Inserisci qui la prima missione]",
+                "Missione 2 per Marco (2): [Inserisci qui la seconda missione]",
+                "Missione 3 per Marco (2): [Inserisci qui la terza missione]",
+                "Missione 4 per Marco (2): [Inserisci qui la quarta missione]",
+                "Missione 5 per Marco (2): [Inserisci qui la quinta missione]",
+                "Missione 6 per Marco (2): [Inserisci qui la sesta missione]",
+                "Missione 7 per Marco (2): [Inserisci qui la settima missione]"
+            ],
+            "Francesca": [
+                "Missione 1 per Francesca: [Inserisci qui la prima missione]",
+                "Missione 2 per Francesca: [Inserisci qui la seconda missione]",
+                "Missione 3 per Francesca: [Inserisci qui la terza missione]",
+                "Missione 4 per Francesca: [Inserisci qui la quarta missione]",
+                "Missione 5 per Francesca: [Inserisci qui la quinta missione]",
+                "Missione 6 per Francesca: [Inserisci qui la sesta missione]",
+                "Missione 7 per Francesca: [Inserisci qui la settima missione]"
+            ],
+            "Elisa": [
+                "Missione 1 per Elisa: [Inserisci qui la prima missione]",
+                "Missione 2 per Elisa: [Inserisci qui la seconda missione]",
+                "Missione 3 per Elisa: [Inserisci qui la terza missione]",
+                "Missione 4 per Elisa: [Inserisci qui la quarta missione]",
+                "Missione 5 per Elisa: [Inserisci qui la quinta missione]",
+                "Missione 6 per Elisa: [Inserisci qui la sesta missione]",
+                "Missione 7 per Elisa: [Inserisci qui la settima missione]"
+            ],
+            "Giorgio": [
+                "Missione 1 per Giorgio: [Inserisci qui la prima missione]",
+                "Missione 2 per Giorgio: [Inserisci qui la seconda missione]",
+                "Missione 3 per Giorgio: [Inserisci qui la terza missione]",
+                "Missione 4 per Giorgio: [Inserisci qui la quarta missione]",
+                "Missione 5 per Giorgio: [Inserisci qui la quinta missione]",
+                "Missione 6 per Giorgio: [Inserisci qui la sesta missione]",
+                "Missione 7 per Giorgio: [Inserisci qui la settima missione]"
+            ],
+            "Alice": [
+                "Missione 1 per Alice: [Inserisci qui la prima missione]",
+                "Missione 2 per Alice: [Inserisci qui la seconda missione]",
+                "Missione 3 per Alice: [Inserisci qui la terza missione]",
+                "Missione 4 per Alice: [Inserisci qui la quarta missione]",
+                "Missione 5 per Alice: [Inserisci qui la quinta missione]",
+                "Missione 6 per Alice: [Inserisci qui la sesta missione]",
+                "Missione 7 per Alice: [Inserisci qui la settima missione]"
+            ],
+            "Sofia": [
+                "Missione 1 per Sofia: [Inserisci qui la prima missione]",
+                "Missione 2 per Sofia: [Inserisci qui la seconda missione]",
+                "Missione 3 per Sofia: [Inserisci qui la terza missione]",
+                "Missione 4 per Sofia: [Inserisci qui la quarta missione]",
+                "Missione 5 per Sofia: [Inserisci qui la quinta missione]",
+                "Missione 6 per Sofia: [Inserisci qui la sesta missione]",
+                "Missione 7 per Sofia: [Inserisci qui la settima missione]"
+            ],
+            "Paolo": [
+                "Missione 1 per Paolo: [Inserisci qui la prima missione]",
+                "Missione 2 per Paolo: [Inserisci qui la seconda missione]",
+                "Missione 3 per Paolo: [Inserisci qui la terza missione]",
+                "Missione 4 per Paolo: [Inserisci qui la quarta missione]",
+                "Missione 5 per Paolo: [Inserisci qui la quinta missione]",
+                "Missione 6 per Paolo: [Inserisci qui la sesta missione]",
+                "Missione 7 per Paolo: [Inserisci qui la settima missione]"
+            ],
+            "Anna": [
+                "Missione 1 per Anna: [Inserisci qui la prima missione]",
+                "Missione 2 per Anna: [Inserisci qui la seconda missione]",
+                "Missione 3 per Anna: [Inserisci qui la terza missione]",
+                "Missione 4 per Anna: [Inserisci qui la quarta missione]",
+                "Missione 5 per Anna: [Inserisci qui la quinta missione]",
+                "Missione 6 per Anna: [Inserisci qui la sesta missione]",
+                "Missione 7 per Anna: [Inserisci qui la settima missione]"
+            ],
+            "Giada": [
+                "Missione 1 per Giada: [Inserisci qui la prima missione]",
+                "Missione 2 per Giada: [Inserisci qui la seconda missione]",
+                "Missione 3 per Giada: [Inserisci qui la terza missione]",
+                "Missione 4 per Giada: [Inserisci qui la quarta missione]",
+                "Missione 5 per Giada: [Inserisci qui la quinta missione]",
+                "Missione 6 per Giada: [Inserisci qui la sesta missione]",
+                "Missione 7 per Giada: [Inserisci qui la settima missione]"
+            ],
+            "Emanuele": [
+                "Missione 1 per Emanuele: [Inserisci qui la prima missione]",
+                "Missione 2 per Emanuele: [Inserisci qui la seconda missione]",
+                "Missione 3 per Emanuele: [Inserisci qui la terza missione]",
+                "Missione 4 per Emanuele: [Inserisci qui la quarta missione]",
+                "Missione 5 per Emanuele: [Inserisci qui la quinta missione]",
+                "Missione 6 per Emanuele: [Inserisci qui la sesta missione]",
+                "Missione 7 per Emanuele: [Inserisci qui la settima missione]"
+            ],
+            "Maura": [
+                "Missione 1 per Maura: [Inserisci qui la prima missione]",
+                "Missione 2 per Maura: [Inserisci qui la seconda missione]",
+                "Missione 3 per Maura: [Inserisci qui la terza missione]",
+                "Missione 4 per Maura: [Inserisci qui la quarta missione]",
+                "Missione 5 per Maura: [Inserisci qui la quinta missione]",
+                "Missione 6 per Maura: [Inserisci qui la sesta missione]",
+                "Missione 7 per Maura: [Inserisci qui la settima missione]"
+            ],
+            "Luisa": [
+                "Missione 1 per Luisa: [Inserisci qui la prima missione]",
+                "Missione 2 per Luisa: [Inserisci qui la seconda missione]",
+                "Missione 3 per Luisa: [Inserisci qui la terza missione]",
+                "Missione 4 per Luisa: [Inserisci qui la quarta missione]",
+                "Missione 5 per Luisa: [Inserisci qui la quinta missione]",
+                "Missione 6 per Luisa: [Inserisci qui la sesta missione]",
+                "Missione 7 per Luisa: [Inserisci qui la settima missione]"
+            ],
+            "Marco (3)": [
+                "Missione 1 per Marco (3): [Inserisci qui la prima missione]",
+                "Missione 2 per Marco (3): [Inserisci qui la seconda missione]",
+                "Missione 3 per Marco (3): [Inserisci qui la terza missione]",
+                "Missione 4 per Marco (3): [Inserisci qui la quarta missione]",
+                "Missione 5 per Marco (3): [Inserisci qui la quinta missione]",
+                "Missione 6 per Marco (3): [Inserisci qui la sesta missione]",
+                "Missione 7 per Marco (3): [Inserisci qui la settima missione]"
+            ],
+            "Manuel": [
+                "Missione 1 per Manuel: [Inserisci qui la prima missione]",
+                "Missione 2 per Manuel: [Inserisci qui la seconda missione]",
+                "Missione 3 per Manuel: [Inserisci qui la terza missione]",
+                "Missione 4 per Manuel: [Inserisci qui la quarta missione]",
+                "Missione 5 per Manuel: [Inserisci qui la quinta missione]",
+                "Missione 6 per Manuel: [Inserisci qui la sesta missione]",
+                "Missione 7 per Manuel: [Inserisci qui la settima missione]"
+            ],
+            "Antonio": [
+                "Missione 1 per Antonio: [Inserisci qui la prima missione]",
+                "Missione 2 per Antonio: [Inserisci qui la seconda missione]",
+                "Missione 3 per Antonio: [Inserisci qui la terza missione]",
+                "Missione 4 per Antonio: [Inserisci qui la quarta missione]",
+                "Missione 5 per Antonio: [Inserisci qui la quinta missione]",
+                "Missione 6 per Antonio: [Inserisci qui la sesta missione]",
+                "Missione 7 per Antonio: [Inserisci qui la settima missione]"
+            ],
+            "Antonella": [
+                "Missione 1 per Antonella: [Inserisci qui la prima missione]",
+                "Missione 2 per Antonella: [Inserisci qui la seconda missione]",
+                "Missione 3 per Antonella: [Inserisci qui la terza missione]",
+                "Missione 4 per Antonella: [Inserisci qui la quarta missione]",
+                "Missione 5 per Antonella: [Inserisci qui la quinta missione]",
+                "Missione 6 per Antonella: [Inserisci qui la sesta missione]",
+                "Missione 7 per Antonella: [Inserisci qui la settima missione]"
+            ],
+            "Alessandra": [
+                "Missione 1 per Alessandra: [Inserisci qui la prima missione]",
+                "Missione 2 per Alessandra: [Inserisci qui la seconda missione]",
+                "Missione 3 per Alessandra: [Inserisci qui la terza missione]",
+                "Missione 4 per Alessandra: [Inserisci qui la quarta missione]",
+                "Missione 5 per Alessandra: [Inserisci qui la quinta missione]",
+                "Missione 6 per Alessandra: [Inserisci qui la sesta missione]",
+                "Missione 7 per Alessandra: [Inserisci qui la settima missione]"
+            ],
+            "Andrea": [
+                "Missione 1 per Andrea: [Inserisci qui la prima missione]",
+                "Missione 2 per Andrea: [Inserisci qui la seconda missione]",
+                "Missione 3 per Andrea: [Inserisci qui la terza missione]",
+                "Missione 4 per Andrea: [Inserisci qui la quarta missione]",
+                "Missione 5 per Andrea: [Inserisci qui la quinta missione]",
+                "Missione 6 per Andrea: [Inserisci qui la sesta missione]",
+                "Missione 7 per Andrea: [Inserisci qui la settima missione]"
+            ],
+            "Riccardo": [
+                "Missione 1 per Riccardo: [Inserisci qui la prima missione]",
+                "Missione 2 per Riccardo: [Inserisci qui la seconda missione]",
+                "Missione 3 per Riccardo: [Inserisci qui la terza missione]",
+                "Missione 4 per Riccardo: [Inserisci qui la quarta missione]",
+                "Missione 5 per Riccardo: [Inserisci qui la quinta missione]",
+                "Missione 6 per Riccardo: [Inserisci qui la sesta missione]",
+                "Missione 7 per Riccardo: [Inserisci qui la settima missione]"
+            ],
+            "Lele": [
+                "Missione 1 per Lele: [Inserisci qui la prima missione]",
+                "Missione 2 per Lele: [Inserisci qui la seconda missione]",
+                "Missione 3 per Lele: [Inserisci qui la terza missione]",
+                "Missione 4 per Lele: [Inserisci qui la quarta missione]",
+                "Missione 5 per Lele: [Inserisci qui la quinta missione]",
+                "Missione 6 per Lele: [Inserisci qui la sesta missione]",
+                "Missione 7 per Lele: [Inserisci qui la settima missione]"
+            ]
+        };
+
+        const HOST_PIN = "1818";
+        const GUEST_NAMES = Object.keys(GUEST_MISSIONS);
+        let currentGuest = null;
+        let currentPhotoBase64 = null;
+        let leaderboardData = {};
+
+        GUEST_NAMES.forEach(name => {
+            leaderboardData[name] = { name, totalScore: 0, completedCount: 0, scores: [] };
+        });
+
+        let db = null;
+        let auth = null;
+        let firebaseUser = null;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'birthday-18-challenge';
+
+        async function initFirebase() {
+            try {
+                if (typeof __firebase_config !== 'undefined') {
+                    const firebaseConfig = JSON.parse(__firebase_config);
+                    const app = initializeApp(firebaseConfig);
+                    db = getFirestore(app);
+                    auth = getAuth(app);
+
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+                    firebaseUser = auth.currentUser;
+
+                    if (firebaseUser) {
+                        listenToLeaderboard();
+                    }
+                }
+            } catch (err) {
+                console.warn("Modalità offline attiva:", err);
+            }
+        }
+
+        function listenToLeaderboard() {
+            if (!db || !firebaseUser) return;
+            const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'guest_scores');
+            onSnapshot(colRef, (snapshot) => {
+                snapshot.forEach((docSnap) => {
+                    const data = docSnap.data();
+                    if (data && data.name && leaderboardData[data.name]) {
+                        leaderboardData[data.name] = {
+                            name: data.name,
+                            totalScore: data.totalScore || 0,
+                            completedCount: data.completedCount || 0,
+                            scores: data.scores || []
+                        };
+                    }
+                });
+                renderAllLeaderboards();
+                if (currentGuest) {
+                    updateGuestHeaderAndProgress();
+                }
+            });
+        }
+
+        async function saveGuestProgressToCloud(guestRecord) {
+            if (!db || !firebaseUser) return;
+            try {
+                const safeDocId = guestRecord.name.replace(/[^a-zA-Z0-9]/g, '_');
+                const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'guest_scores', safeDocId);
+                await setDoc(docRef, {
+                    name: guestRecord.name,
+                    totalScore: guestRecord.totalScore,
+                    completedCount: guestRecord.completedCount,
+                    scores: guestRecord.scores,
+                    updatedAt: Date.now()
+                });
+            } catch (e) {
+                console.error("Errore salvataggio:", e);
+            }
+        }
+
+        function showToast(message, isError = false) {
+            const box = document.getElementById('toast-box');
+            const msg = document.getElementById('toast-msg');
+            const icon = document.getElementById('toast-icon');
+            msg.textContent = message;
+            icon.className = isError 
+                ? "fa-solid fa-triangle-exclamation text-red-400 text-base" 
+                : "fa-solid fa-sparkles text-partyYellow text-base";
+            box.classList.remove('hidden');
+            setTimeout(() => box.classList.add('hidden'), 3500);
+        }
+
+        function switchScreen(screenId) {
+            ['screen-login', 'screen-mission', 'screen-result', 'screen-completed'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(screenId).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderGuestGrid(filter = "") {
+            const grid = document.getElementById('guest-grid');
+            grid.innerHTML = "";
+            const filtered = GUEST_NAMES.filter(n => n.toLowerCase().includes(filter.toLowerCase()));
+
+            filtered.forEach(name => {
+                const record = leaderboardData[name] || { totalScore: 0, completedCount: 0 };
+                const isDone = record.completedCount >= 7;
+                const btn = document.createElement('button');
+                btn.className = "p-3 rounded-xl bg-partyCard border border-partyGold/30 hover:border-partyYellow hover:bg-partyGold/10 text-left transition flex items-center justify-between group active:scale-95";
+                btn.onclick = () => selectGuest(name);
+                btn.innerHTML = `
+                    <div>
+                        <div class="font-bold text-sm text-white group-hover:text-partyYellow transition">${name}</div>
+                        <div class="text-[11px] text-gray-400">${record.completedCount}/7 missioni</div>
+                    </div>
+                    <div class="text-xs font-bold ${isDone ? 'text-green-400' : 'text-partyGold'}">
+                        ${isDone ? '<i class="fa-solid fa-check-circle"></i>' : record.totalScore + ' pt'}
+                    </div>
+                `;
+                grid.appendChild(btn);
+            });
+        }
+
+        window.filterGuestList = function() {
+            const val = document.getElementById('guest-search').value;
+            renderGuestGrid(val);
+        };
+
+        window.selectGuest = function(name) {
+            currentGuest = name;
+            document.getElementById('btn-logout').classList.remove('hidden');
+            updateGuestHeaderAndProgress();
+
+            const record = leaderboardData[currentGuest];
+            if (record.completedCount >= 7) {
+                showCompletedScreen();
+            } else {
+                prepareEnvelopeForMission(record.completedCount);
+            }
+        };
+
+        window.logoutGuest = function() {
+            currentGuest = null;
+            document.getElementById('btn-logout').classList.add('hidden');
+            document.getElementById('header-guest-badge').textContent = "Seleziona il tuo nome";
+            renderGuestGrid();
+            switchScreen('screen-login');
+        };
+
+        function updateGuestHeaderAndProgress() {
+            if (!currentGuest) return;
+            const record = leaderboardData[currentGuest];
+            const currentMissionIdx = Math.min(record.completedCount + 1, 7);
+
+            document.getElementById('header-guest-badge').textContent = `${currentGuest} • ${record.totalScore} pt`;
+            document.getElementById('mission-guest-name').textContent = currentGuest;
+            document.getElementById('mission-number').textContent = currentMissionIdx;
+            document.getElementById('current-total-score').textContent = record.totalScore;
+
+            const barsContainer = document.getElementById('progress-bars');
+            barsContainer.innerHTML = "";
+            for (let i = 0; i < 7; i++) {
+                const bar = document.createElement('div');
+                if (i < record.completedCount) {
+                    bar.className = "h-2 rounded-full bg-partyYellow shadow-[0_0_8px_rgba(255,215,0,0.6)]";
+                } else if (i === record.completedCount) {
+                    bar.className = "h-2 rounded-full bg-partyGold/60 animate-pulse";
+                } else {
+                    bar.className = "h-2 rounded-full bg-white/10";
+                }
+                barsContainer.appendChild(bar);
+            }
+        }
+
+        function prepareEnvelopeForMission(missionIndex) {
+            const missions = GUEST_MISSIONS[currentGuest];
+            const missionText = missions[missionIndex] || "Scatta una foto ricordo della festa!";
+
+            currentPhotoBase64 = null;
+            document.getElementById('envelope-element').classList.remove('open');
+            document.getElementById('envelope-stage').classList.remove('hidden');
+            document.getElementById('card-stage').classList.add('hidden');
+            
+            document.getElementById('photo-preview-container').classList.add('hidden');
+            document.getElementById('btn-take-photo').classList.remove('hidden');
+            document.getElementById('btn-submit-photo').classList.add('hidden');
+            document.getElementById('ai-loading').classList.add('hidden');
+            document.getElementById('photo-input').value = "";
+
+            document.getElementById('card-mission-idx').textContent = missionIndex + 1;
+            document.getElementById('mission-text').textContent = missionText;
+
+            switchScreen('screen-mission');
+        }
+
+        window.openEnvelope = function() {
+            const env = document.getElementById('envelope-element');
+            if (env.classList.contains('open')) return;
+            env.classList.add('open');
+
+            setTimeout(() => {
+                document.getElementById('envelope-stage').classList.add('hidden');
+                document.getElementById('card-stage').classList.remove('hidden');
+            }, 850);
+        };
+
+        window.triggerCamera = function() {
+            document.getElementById('photo-input').click();
+        };
+
+        window.handlePhotoSelected = function(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const MAX_SIZE = 800;
+                    let width = img.width;
+                    let height = img.height;
+
+                    if (width > height) {
+                        if (width > MAX_SIZE) {
+                            height *= MAX_SIZE / width;
+                            width = MAX_SIZE;
+                        }
+                    } else {
+                        if (height > MAX_SIZE) {
+                            width *= MAX_SIZE / height;
+                            height = MAX_SIZE;
+                        }
+                    }
+
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+
+                    const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.8);
+                    currentPhotoBase64 = compressedDataUrl.split(',')[1];
+
+                    document.getElementById('photo-preview').src = compressedDataUrl;
+                    document.getElementById('photo-preview-container').classList.remove('hidden');
+                    document.getElementById('btn-take-photo').classList.add('hidden');
+                    document.getElementById('btn-submit-photo').classList.remove('hidden');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        };
+
+        window.evaluatePhotoWithAI = async function() {
+            if (!currentPhotoBase64 || !currentGuest) {
+                showToast("Scatta prima una foto!", true);
+                return;
+            }
+
+            const record = leaderboardData[currentGuest];
+            const missionIdx = record.completedCount;
+            const missionText = GUEST_MISSIONS[currentGuest][missionIdx];
+
+            document.getElementById('btn-submit-photo').classList.add('hidden');
+            document.getElementById('ai-loading').classList.remove('hidden');
+
+            const prompt = `Sei il giudice divertente, simpatico ed entusiasta di un gioco fotografico per una festa di 18° compleanno.
+L'invitato "${currentGuest}" aveva questa missione fotografica:
+"${missionText}"
+
+Guarda la foto appena scattata dall'invitato e valuta quanto è corretta, creativa e fedele alla missione assegnata.
+- Assegna un punteggio intero da 1 a 10.
+- Scrivi un breve commento ironico, festoso e incoraggiante in italiano (massimo 2 frasi).`;
+
+            const payload = {
+                contents: [
+                    {
+                        role: "user",
+                        parts: [
+                            { text: prompt },
+                            {
+                                inlineData: {
+                                    mimeType: "image/jpeg",
+                                    data: currentPhotoBase64
+                                }
+                            }
+                        ]
+                    }
+                ],
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "OBJECT",
+                        properties: {
+                            punteggio: { type: "INTEGER" },
+                            commento: { type: "STRING" }
+                        },
+                        required: ["punteggio", "commento"]
+                    }
+                }
+            };
+
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            let aiResult = null;
+            const delays = [1000, 2000, 4000];
+
+            for (let attempt = 0; attempt <= delays.length; attempt++) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                    const data = await response.json();
+                    const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (rawText) {
+                        aiResult = JSON.parse(rawText);
+                        break;
+                    }
+                } catch (err) {
+                    if (attempt < delays.length) {
+                        await new Promise(res => setTimeout(res, delays[attempt]));
+                    }
+                }
+            }
+
+            if (!aiResult || typeof aiResult.punteggio !== 'number') {
+                aiResult = {
+                    punteggio: 8,
+                    commento: "Scatto approvato dallo spirito della festa! Ottima energia per questo 18° compleanno!"
+                };
+            }
+
+            const finalScore = Math.max(1, Math.min(10, Math.round(aiResult.punteggio)));
+
+            record.scores.push(finalScore);
+            record.completedCount += 1;
+            record.totalScore = record.scores.reduce((acc, s) => acc + s, 0);
+
+            await saveGuestProgressToCloud(record);
+            updateGuestHeaderAndProgress();
+            renderAllLeaderboards();
+
+            document.getElementById('result-score').textContent = finalScore;
+            document.getElementById('result-comment').textContent = `"${aiResult.commento}"`;
+
+            const nextBtn = document.getElementById('btn-next-mission');
+            if (record.completedCount >= 7) {
+                nextBtn.innerHTML = `<span>VEDI RISULTATO FINALE</span> <i class="fa-solid fa-trophy"></i>`;
+            } else {
+                nextBtn.innerHTML = `<span>PROSSIMA MISSIONE (${record.completedCount + 1}/7)</span> <i class="fa-solid fa-arrow-right"></i>`;
+            }
+
+            switchScreen('screen-result');
+        };
+
+        window.goToNextMission = function() {
+            if (!currentGuest) return;
+            const record = leaderboardData[currentGuest];
+            if (record.completedCount >= 7) {
+                showCompletedScreen();
+            } else {
+                prepareEnvelopeForMission(record.completedCount);
+            }
+        };
+
+        function showCompletedScreen() {
+            const record = leaderboardData[currentGuest];
+            document.getElementById('completed-guest-name').textContent = currentGuest;
+            document.getElementById('completed-total-score').textContent = record.totalScore;
+            renderAllLeaderboards();
+            switchScreen('screen-completed');
+        }
+
+        function getSortedLeaderboard() {
+            return Object.values(leaderboardData).sort((a, b) => {
+                if (b.totalScore !== a.totalScore) return b.totalScore - a.totalScore;
+                if (b.completedCount !== a.completedCount) return b.completedCount - a.completedCount;
+                return a.name.localeCompare(b.name);
+            });
+        }
+
+        function buildLeaderboardHTML(sortedList) {
+            return sortedList.map((item, idx) => {
+                const rank = idx + 1;
+                const isMe = item.name === currentGuest;
+                let medal = `<span class="w-6 text-center font-bold text-gray-500 text-xs">${rank}°</span>`;
+                if (rank === 1) medal = `<span class="w-6 text-center text-partyYellow text-sm"><i class="fa-solid fa-crown"></i></span>`;
+                else if (rank === 2) medal = `<span class="w-6 text-center text-gray-300 text-sm"><i class="fa-solid fa-medal"></i></span>`;
+                else if (rank === 3) medal = `<span class="w-6 text-center text-amber-600 text-sm"><i class="fa-solid fa-medal"></i></span>`;
+
+                return `
+                    <div class="flex items-center justify-between px-3 py-2.5 rounded-xl ${isMe ? 'bg-partyGold/20 border border-partyYellow' : 'bg-black/50 border border-white/5'}">
+                        <div class="flex items-center gap-2.5">
+                            ${medal}
+                            <div>
+                                <div class="text-xs sm:text-sm font-bold ${isMe ? 'text-partyYellow' : 'text-white'}">
+                                    ${item.name} ${isMe ? '<span class="text-[10px] uppercase ml-1 px-1.5 py-0.5 rounded bg-partyYellow text-partyBlack font-extrabold">Tu</span>' : ''}
+                                </div>
+                                <div class="text-[10px] text-gray-400">${item.completedCount}/7 missioni completate</div>
+                            </div>
+                        </div>
+                        <div class="font-serif font-extrabold text-sm sm:text-base ${item.totalScore > 0 ? 'text-partyGold' : 'text-gray-600'}">
+                            ${item.totalScore} <span class="text-[10px] font-sans font-normal">pt</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderAllLeaderboards() {
+            const sorted = getSortedLeaderboard();
+            const html = buildLeaderboardHTML(sorted);
+            document.getElementById('inline-leaderboard-list').innerHTML = html;
+            document.getElementById('completed-leaderboard-list').innerHTML = html;
+            document.getElementById('modal-leaderboard-list').innerHTML = html;
+            if (!currentGuest) {
+                renderGuestGrid(document.getElementById('guest-search').value);
+            }
+        }
+
+        window.openLeaderboardModal = function() {
+            renderAllLeaderboards();
+            document.getElementById('modal-leaderboard').classList.remove('hidden');
+        };
+
+        window.closeLeaderboardModal = function() {
+            document.getElementById('modal-leaderboard').classList.add('hidden');
+        };
+
+        window.openHostModal = function() {
+            document.getElementById('host-pin-box').classList.remove('hidden');
+            document.getElementById('host-controls').classList.add('hidden');
+            document.getElementById('host-pin-input').value = "";
+            document.getElementById('modal-host').classList.remove('hidden');
+        };
+
+        window.closeHostModal = function() {
+            document.getElementById('modal-host').classList.add('hidden');
+        };
+
+        window.verifyHostPin = function() {
+            const pin = document.getElementById('host-pin-input').value;
+            if (pin === HOST_PIN) {
+                document.getElementById('host-pin-box').classList.add('hidden');
+                document.getElementById('host-controls').classList.remove('hidden');
+            } else {
+                showToast("PIN errato!", true);
+            }
+        };
+
+        window.resetAllScores = async function() {
+            for (const name of GUEST_NAMES) {
+                leaderboardData[name] = { name, totalScore: 0, completedCount: 0, scores: [] };
+                await saveGuestProgressToCloud(leaderboardData[name]);
+            }
+            renderAllLeaderboards();
+            if (currentGuest) {
+                updateGuestHeaderAndProgress();
+                prepareEnvelopeForMission(0);
+            }
+            closeHostModal();
+            showToast("Tutti i punteggi sono stati azzerati!");
+        };
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderGuestGrid();
+            renderAllLeaderboards();
+            initFirebase();
+        });
+    </script>
+</body>
+</html>
