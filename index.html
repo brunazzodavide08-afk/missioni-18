@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -219,7 +220,7 @@
                         MISSIONI 18°
                     </h1>
                     <p id="header-guest-badge" class="text-[11px] text-gray-400">
-                        Seleziona il tuo nome
+                        Inserisci il tuo codice
                     </p>
                 </div>
             </div>
@@ -229,7 +230,7 @@
                     <i class="fa-solid fa-trophy"></i>
                     <span>Classifica</span>
                 </button>
-                <button id="btn-logout" onclick="logoutGuest()" class="hidden p-2 rounded-full bg-partyCard border border-white/10 text-gray-400 hover:text-white text-xs transition" title="Cambia invitato">
+                <button id="btn-logout" onclick="logoutGuest()" class="hidden p-2 rounded-full bg-partyCard border border-white/10 text-gray-400 hover:text-white text-xs transition" title="Esci">
                     <i class="fa-solid fa-right-from-bracket"></i>
                 </button>
             </div>
@@ -238,34 +239,49 @@
 
     <main class="flex-1 w-full max-w-lg mx-auto px-4 py-6 flex flex-col justify-center">
 
+        <!-- LOGIN CON CODICE A 6 CIFRE -->
         <section id="screen-login" class="space-y-6">
-            <div class="text-center space-y-2">
+            <div class="bg-partyCard border-2 border-partyGold rounded-2xl p-6 text-center space-y-4 shadow-[0_0_35px_rgba(212,175,55,0.2)]">
                 <span class="inline-block px-3 py-1 rounded-full bg-partyGold/15 border border-partyGold/40 text-partyYellow text-xs font-semibold uppercase tracking-widest">
-                    Benvenuti alla Festa
+                    Accesso Ospite
                 </span>
-                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white">
-                    Chi sei tra gli <span class="gold-gradient-text">Invitati</span>?
-                </h2>
-                <p class="text-sm text-gray-300 max-w-sm mx-auto">
-                    Scegli il tuo nome dalla lista per aprire la tua busta segreta e scoprire le tue 7 missioni fotografiche!
-                </p>
-            </div>
+                <div class="space-y-1">
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white">
+                        Inserisci il tuo <span class="gold-gradient-text">Codice Segreto</span>
+                    </h2>
+                    <p class="text-xs text-gray-300">
+                        Digita il codice a 6 cifre che hai ricevuto per accedere alle tue 7 missioni fotografiche.
+                    </p>
+                </div>
 
-            <div class="relative">
-                <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-partyGold/70 text-sm"></i>
-                <input 
-                    type="text" 
-                    id="guest-search" 
-                    placeholder="Cerca il tuo nome..." 
-                    oninput="filterGuestList()"
-                    class="w-full bg-partyCard border border-partyGold/40 rounded-xl pl-10 pr-4 py-3 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-partyYellow transition"
-                >
-            </div>
+                <div class="space-y-3 pt-2">
+                    <input 
+                        type="tel" 
+                        id="secret-code-input" 
+                        maxlength="6" 
+                        placeholder="Es. 492185" 
+                        class="w-full bg-black border-2 border-partyGold/50 rounded-xl px-4 py-3.5 text-partyYellow text-center font-serif text-2xl tracking-[0.3em] placeholder-gray-600 focus:outline-none focus:border-partyYellow transition"
+                    >
+                    <button onclick="loginWithCode()" class="w-full py-4 rounded-xl gold-gradient-bg text-partyBlack font-extrabold text-base shadow-lg flex items-center justify-center gap-2 hover:brightness-110 transition active:scale-[0.98]">
+                        <i class="fa-solid fa-key text-lg"></i>
+                        <span>ENTRA NELLE MISSIONI</span>
+                    </button>
+                </div>
 
-            <div id="guest-grid" class="grid grid-cols-2 gap-2.5 max-h-[52vh] overflow-y-auto pr-1">
+                <div class="pt-2 border-t border-white/10 text-left">
+                    <button onclick="toggleCodesList()" class="text-xs text-partyGold/80 hover:text-partyYellow flex items-center gap-1.5 transition">
+                        <i class="fa-solid fa-list-ol"></i>
+                        <span id="toggle-codes-text">Mostra tabella codici (per il festeggiato)</span>
+                    </button>
+                    <div id="codes-reference-box" class="hidden mt-3 max-h-52 overflow-y-auto space-y-1.5 pr-1 text-xs bg-black/60 p-3 rounded-xl border border-partyGold/20">
+                        <p class="text-[11px] text-gray-400 mb-2">Ecco i codici segreti associati a ogni invitato:</p>
+                        <div id="codes-list-content" class="grid grid-cols-2 gap-2"></div>
+                    </div>
+                </div>
             </div>
         </section>
 
+        <!-- MISSIONE -->
         <section id="screen-mission" class="hidden space-y-6">
             <div class="bg-partyCard gold-border-glow rounded-2xl p-4 space-y-2.5">
                 <div class="flex justify-between items-center text-xs">
@@ -362,6 +378,7 @@
             </div>
         </section>
 
+        <!-- RISULTATO -->
         <section id="screen-result" class="hidden space-y-6 mission-card-reveal">
             <div class="bg-partyCard border-2 border-partyYellow rounded-2xl p-6 text-center space-y-4 shadow-[0_0_35px_rgba(255,215,0,0.2)]">
                 <span class="inline-block px-3 py-1 rounded-full bg-partyYellow/20 text-partyYellow text-xs font-bold uppercase tracking-wider">
@@ -393,33 +410,14 @@
                         <i class="fa-solid fa-crown"></i>
                         <span>Classifica Live della Festa</span>
                     </h3>
-                    <span class="text-[11px] text-gray-400">34 Invitati</span>
+                    <span id="guest-count-badge" class="text-[11px] text-gray-400">Invitati</span>
                 </div>
                 <div id="inline-leaderboard-list" class="space-y-2 max-h-64 overflow-y-auto pr-1">
                 </div>
             </div>
         </section>
 
+        <!-- COMPLETATO -->
         <section id="screen-completed" class="hidden space-y-6 text-center mission-card-reveal">
             <div class="bg-partyCard border-2 border-partyGold rounded-2xl p-6 space-y-4 shadow-[0_0_40px_rgba(212,175,55,0.25)]">
-                <div class="w-16 h-16 rounded-full gold-gradient-bg text-partyBlack flex items-center justify-center text-3xl mx-auto shadow-lg">
-                    <i class="fa-solid fa-champagne-glasses"></i>
-                </div>
-                <h2 class="font-serif text-2xl font-bold gold-gradient-text">
-                    Missioni Completate!
-                </h2>
-                <p class="text-sm text-gray-300">
-                    Complimenti <strong id="completed-guest-name" class="text-partyYellow">---</strong>, hai portato a termine tutte e 7 le tue missioni fotografiche!
-                </p>
-                <div class="bg-black/70 border border-partyGold/40 rounded-xl py-4 px-3">
-                    <span class="text-xs text-gray-400 uppercase tracking-wider block">Il tuo punteggio finale</span>
-                    <span id="completed-total-score" class="font-serif text-4xl font-extrabold text-partyYellow">0</span>
-                    <span class="text-sm text-partyGold font-bold"> / 70 pt</span>
-                </div>
-                <p class="text-xs text-gray-400">
-                    Tieni d'occhio la classifica qui sotto fino a fine serata per scoprire chi vincerà!
-                </p>
-            </div>
-
-            <div class="bg-partyCard gold-border-glow rounded-2xl p-4 space-y-3 text-left">
-                <h3 class="font-serif text-base fo
+                <div class="w-16
