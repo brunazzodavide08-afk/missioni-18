@@ -9,7 +9,7 @@
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     
-    <!-- Google Fonts: Cinzel & Plus Jakarta Sans -->
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -250,7 +250,7 @@
                         Inserisci il tuo <span class="gold-gradient-text">Codice Segreto</span>
                     </h2>
                     <p class="text-xs text-gray-300">
-                        Digita il codice a 6 cifre che hai ricevuto per accedere alle tue 7 missioni fotografiche.
+                        Digita il codice a 6 cifre per accedere alle tue 10 missioni fotografiche. Chi completa per primo tutte le foto vince la sfida di velocità!
                     </p>
                 </div>
 
@@ -262,9 +262,10 @@
                         id="secret-code-input" 
                         maxlength="6" 
                         placeholder="Es. 492185" 
+                        onkeydown="if(event.key === 'Enter') loginWithCode();"
                         class="w-full bg-black border-2 border-partyGold/50 rounded-xl px-4 py-3.5 text-partyYellow text-center font-serif text-2xl tracking-[0.3em] placeholder-gray-600 focus:outline-none focus:border-partyYellow transition"
                     >
-                    <button type="submit" class="w-full py-4 rounded-xl gold-gradient-bg text-partyBlack font-extrabold text-base shadow-lg flex items-center justify-center gap-2 hover:brightness-110 transition active:scale-[0.98]">
+                    <button type="button" onclick="loginWithCode()" class="w-full py-4 rounded-xl gold-gradient-bg text-partyBlack font-extrabold text-base shadow-lg flex items-center justify-center gap-2 hover:brightness-110 transition active:scale-[0.98]">
                         <i class="fa-solid fa-key text-lg"></i>
                         <span>ENTRA NELLE MISSIONI</span>
                     </button>
@@ -291,14 +292,10 @@
                         Invitato: <strong id="mission-guest-name" class="text-partyYellow">---</strong>
                     </span>
                     <span class="px-2.5 py-0.5 rounded-full bg-partyGold/20 text-partyGold font-bold">
-                        Missione <span id="mission-number">1</span> di 7
+                        Missione <span id="mission-number">1</span> di 10
                     </span>
                 </div>
-                <div id="progress-bars" class="grid grid-cols-7 gap-1.5">
-                </div>
-                <div class="flex justify-between items-center text-[11px] text-gray-400 pt-0.5">
-                    <span>Punteggio totale attuale:</span>
-                    <span class="text-partyYellow font-bold text-sm"><span id="current-total-score">0</span> pt</span>
+                <div id="progress-bars" class="grid grid-cols-10 gap-1">
                 </div>
             </div>
 
@@ -339,85 +336,78 @@
                         </h3>
                         
                         <p class="text-xs text-gray-600 italic">
-                            Scatta la foto richiesta: il Giudice valuterà da 1 a 10 quanto sei stato fedele alla missione!
+                            Scatta la foto direttamente dalla fotocamera live del sito!
                         </p>
                     </div>
                 </div>
 
                 <div class="bg-partyCard gold-border-glow rounded-2xl p-4 space-y-4">
-                    <input 
-                        type="file" 
-                        id="photo-input" 
-                        accept="image/*" 
-                        capture="environment" 
-                        class="hidden" 
-                        onchange="handlePhotoSelected(event)"
-                    >
+                    <!-- FOTOCAMERA LIVE -->
+                    <div id="live-camera-container" class="hidden relative rounded-xl overflow-hidden border-2 border-partyGold bg-black">
+                        <video id="camera-video" autoplay playsinline muted class="w-full max-h-80 object-cover mx-auto bg-black"></video>
+                        
+                        <button type="button" onclick="switchCameraFacing()" class="absolute top-3 right-3 bg-partyBlack/80 text-partyYellow border border-partyGold/60 w-10 h-10 rounded-full flex items-center justify-center backdrop-blur-sm shadow-lg active:scale-90 transition" title="Cambia fotocamera">
+                            <i class="fa-solid fa-camera-rotate text-base"></i>
+                        </button>
 
+                        <div class="p-3 bg-black/90 flex items-center justify-center">
+                            <button type="button" onclick="captureLivePhoto()" class="w-16 h-16 rounded-full gold-gradient-bg border-4 border-white shadow-[0_0_20px_rgba(255,215,0,0.6)] flex items-center justify-center text-partyBlack active:scale-90 transition" title="Scatta ora">
+                                <i class="fa-solid fa-camera text-2xl"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ANTEPRIMA FOTO -->
                     <div id="photo-preview-container" class="hidden relative rounded-xl overflow-hidden border border-partyGold/50 bg-black">
                         <img id="photo-preview" src="" alt="Anteprima foto" class="w-full max-h-72 object-contain mx-auto">
-                        <button type="button" onclick="triggerCamera()" class="absolute bottom-3 right-3 bg-partyBlack/80 text-partyYellow border border-partyGold/60 px-3 py-1.5 rounded-lg text-xs font-semibold backdrop-blur-sm">
-                            <i class="fa-solid fa-rotate-right mr-1"></i> Rifai foto
+                        <button type="button" onclick="startLiveCamera()" class="absolute bottom-3 right-3 bg-partyBlack/85 text-partyYellow border border-partyGold/60 px-3 py-1.5 rounded-lg text-xs font-semibold backdrop-blur-sm">
+                            <i class="fa-solid fa-rotate-right mr-1"></i> Scatta di nuovo
                         </button>
                     </div>
 
-                    <button type="button" id="btn-take-photo" onclick="triggerCamera()" class="w-full py-4 px-5 rounded-xl gold-gradient-bg text-partyBlack font-bold text-base shadow-lg flex items-center justify-center gap-2.5 hover:brightness-110 transition active:scale-[0.98]">
-                        <i class="fa-solid fa-camera text-xl"></i>
-                        <span>SCATTA LA FOTO</span>
+                    <button type="button" id="btn-take-photo" onclick="startLiveCamera()" class="w-full py-4 px-5 rounded-xl gold-gradient-bg text-partyBlack font-bold text-base shadow-lg flex items-center justify-center gap-2.5 hover:brightness-110 transition active:scale-[0.98]">
+                        <i class="fa-solid fa-video text-xl"></i>
+                        <span>APRI FOTOCAMERA LIVE</span>
                     </button>
 
-                    <button type="button" id="btn-submit-photo" onclick="evaluatePhotoWithAI()" class="hidden w-full py-4 px-5 rounded-xl bg-partyYellow text-partyBlack font-extrabold text-base shadow-[0_0_20px_rgba(255,215,0,0.4)] flex items-center justify-center gap-2.5 hover:brightness-105 transition active:scale-[0.98]">
-                        <i class="fa-solid fa-wand-magic-sparkles text-lg"></i>
-                        <span>INVIA PER IL PUNTEGGIO</span>
+                    <button type="button" id="btn-submit-photo" onclick="completeMission()" class="hidden w-full py-4 px-5 rounded-xl bg-partyYellow text-partyBlack font-extrabold text-base shadow-[0_0_20px_rgba(255,215,0,0.4)] flex items-center justify-center gap-2.5 hover:brightness-105 transition active:scale-[0.98]">
+                        <i class="fa-solid fa-circle-check text-lg"></i>
+                        <span>CONFERMA E SALVA FOTO</span>
                     </button>
-
-                    <div id="ai-loading" class="hidden py-6 text-center space-y-3">
-                        <div class="w-12 h-12 border-4 border-partyGold/30 border-t-partyYellow rounded-full animate-spin mx-auto"></div>
-                        <p class="text-sm font-semibold text-partyYellow">Il Giudice sta esaminando la foto...</p>
-                        <p class="text-xs text-gray-400">Verifica creatività e aderenza alla missione in corso</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- RISULTATO -->
-        <section id="screen-result" class="hidden space-y-6 mission-card-reveal">
-            <div class="bg-partyCard border-2 border-partyYellow rounded-2xl p-6 text-center space-y-4 shadow-[0_0_35px_rgba(255,215,0,0.2)]">
-                <span class="inline-block px-3 py-1 rounded-full bg-partyYellow/20 text-partyYellow text-xs font-bold uppercase tracking-wider">
-                    Verdetto del Giudice
-                </span>
-
-                <div class="py-1">
-                    <div class="text-5xl sm:text-6xl font-serif font-extrabold gold-gradient-text drop-shadow">
-                        <span id="result-score">0</span><span class="text-2xl text-partyGold">/10</span>
-                    </div>
-                    <p class="text-xs text-gray-400 mt-1">Punti guadagnati in questa missione</p>
-                </div>
-
-                <div class="bg-black/60 border border-partyGold/30 rounded-xl p-3.5">
-                    <p id="result-comment" class="text-sm text-partyGoldLight italic leading-relaxed">
-                        "Ottimo scatto!"
-                    </p>
-                </div>
-
-                <button type="button" id="btn-next-mission" onclick="goToNextMission()" class="w-full py-4 px-6 rounded-xl gold-gradient-bg text-partyBlack font-extrabold text-base shadow-lg flex items-center justify-center gap-2 hover:brightness-110 transition active:scale-[0.98]">
-                    <span>PROSSIMA MISSIONE</span>
-                    <i class="fa-solid fa-arrow-right"></i>
-                </button>
-            </div>
-
-            <div class="bg-partyCard gold-border-glow rounded-2xl p-4 space-y-3">
-                <div class="flex items-center justify-between border-b border-partyGold/20 pb-2.5">
-                    <h3 class="font-serif text-base font-bold text-partyYellow flex items-center gap-2">
-                        <i class="fa-solid fa-crown"></i>
-                        <span>Classifica della Festa</span>
-                    </h3>
-                    <span id="guest-count-badge" class="text-[11px] text-gray-400">Invitati</span>
-                </div>
-                <div id="inline-leaderboard-list" class="space-y-2 max-h-64 overflow-y-auto pr-1">
                 </div>
             </div>
         </section>
 
         <!-- COMPLETATO -->
-        <section id="screen-completed" clas
+        <section id="screen-completed" class="hidden space-y-6 text-center mission-card-reveal">
+            <div class="bg-partyCard border-2 border-partyGold rounded-2xl p-6 space-y-4 shadow-[0_0_40px_rgba(212,175,55,0.25)]">
+                <div class="w-16 h-16 rounded-full gold-gradient-bg text-partyBlack flex items-center justify-center text-3xl mx-auto shadow-lg">
+                    <i class="fa-solid fa-trophy text-partyBlack"></i>
+                </div>
+                <h2 class="font-serif text-2xl font-bold gold-gradient-text">
+                    Tutte le 10 Missioni Completate!
+                </h2>
+                <p class="text-sm text-gray-300">
+                    Mitico <strong id="completed-guest-name" class="text-partyYellow">---</strong>! Hai completato tutte le 10 missioni fotografiche.
+                </p>
+                <div class="bg-black/70 border border-partyGold/40 rounded-xl py-4 px-3">
+                    <span class="text-xs text-partyGold uppercase tracking-wider block font-bold">La tua posizione</span>
+                    <span id="completed-rank-badge" class="font-serif text-3xl font-extrabold text-partyYellow">1° CLASSIFICATO</span>
+                </div>
+            </div>
+
+            <div class="bg-partyCard gold-border-glow rounded-2xl p-4 space-y-3 text-left">
+                <h3 class="font-serif text-base font-bold text-partyYellow flex items-center gap-2 border-b border-partyGold/20 pb-2">
+                    <i class="fa-solid fa-medal"></i>
+                    <span>Podio e Classifica Velocità</span>
+                </h3>
+                <div id="completed-leaderboard-list" class="space-y-2 max-h-72 overflow-y-auto pr-1">
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="py-4 px-4 text-center border-t border-white/5 text-[11px] text-gray-500">
+        <div class="max-w-lg mx-auto flex items-center justify-between">
+            <span>18° Compleanno • Photo Challenge</
