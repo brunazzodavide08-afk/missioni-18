@@ -1,288 +1,151 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Missioni Fotografiche - 18° Compleanno</title>
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        partyBlack: '#0A0A0A',
-                        partyCard: '#141414',
-                        partyGold: '#D4AF37',
-                        partyGoldLight: '#F3E5AB',
-                        partyYellow: '#FFD700',
-                    },
-                    fontFamily: {
-                        serif: ['Cinzel', 'serif'],
-                        sans: ['Plus Jakarta Sans', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
-
-    <style>
-        body {
-            background-color: #0A0A0A;
-            color: #F9F6EE;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            overflow-x: hidden;
-            background-image: radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.15) 0%, rgba(10, 10, 10, 1) 70%);
-            min-height: 100vh;
-        }
-
-        .gold-gradient-text {
-            background: linear-gradient(135deg, #FFD700 0%, #D4AF37 50%, #FFF3B0 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .gold-gradient-bg {
-            background: linear-gradient(135deg, #D4AF37 0%, #FFD700 50%, #B8860B 100%);
-        }
-
-        .gold-border-glow {
-            border: 1px solid rgba(212, 175, 55, 0.4);
-            box-shadow: 0 0 20px rgba(212, 175, 55, 0.12);
-        }
-
-        .envelope-wrapper {
-            perspective: 1000px;
-            width: 100%;
-            max-width: 340px;
-            height: 220px;
-            margin: 0 auto;
-            cursor: pointer;
-            position: relative;
-        }
-
-        .envelope {
-            width: 100%;
-            height: 100%;
-            position: relative;
-            background: linear-gradient(145deg, #1a1a1a, #0f0f0f);
-            border: 2px solid #D4AF37;
-            border-radius: 12px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8), 0 0 25px rgba(212, 175, 55, 0.25);
-            transition: transform 0.3s ease;
-        }
-
-        .envelope:hover {
-            transform: translateY(-4px);
-        }
-
-        .envelope-flap {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 115px;
-            background: linear-gradient(180deg, #242014 0%, #16140e 100%);
-            clip-path: polygon(0 0, 50% 100%, 100% 0);
-            border-top: 2px solid #FFD700;
-            transform-origin: top center;
-            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.3s;
-            z-index: 30;
-        }
-
-        .envelope-pocket {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, #171717 0%, #0d0d0d 100%);
-            clip-path: polygon(0 100%, 0 35%, 50% 75%, 100% 35%, 100% 100%);
-            border-radius: 0 0 10px 10px;
-            z-index: 20;
-            pointer-events: none;
-        }
-
-        .envelope-lines {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to top right, transparent 49.5%, rgba(212, 175, 55, 0.4) 50%, transparent 50.5%),
-                        linear-gradient(to top left, transparent 49.5%, rgba(212, 175, 55, 0.4) 50%, transparent 50.5%);
-            z-index: 21;
-            pointer-events: none;
-        }
-
-        .wax-seal {
-            position: absolute;
-            top: 92px;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 58px;
-            height: 58px;
-            border-radius: 50%;
-            background: radial-gradient(circle at 30% 30%, #FFD700, #B8860B);
-            border: 3px solid #FFF3B0;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.7), 0 0 15px rgba(255, 215, 0, 0.6);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Cinzel', serif;
-            font-weight: 800;
-            font-size: 1.25rem;
-            color: #0A0A0A;
-            z-index: 40;
-            transition: opacity 0.4s ease, transform 0.4s ease;
-        }
-
-        .letter-preview {
-            position: absolute;
-            bottom: 12px;
-            left: 5%;
-            width: 90%;
-            height: 80%;
-            background: #FFFDF7;
-            border: 2px solid #D4AF37;
-            border-radius: 8px;
-            z-index: 10;
-            transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #0A0A0A;
-            font-weight: 700;
-            padding: 12px;
-            text-align: center;
-        }
-
-        .envelope-wrapper.open .envelope-flap {
-            transform: rotateX(180deg);
-            z-index: 5;
-        }
-
-        .envelope-wrapper.open .wax-seal {
-            opacity: 0;
-            transform: translate(-50%, -50%) scale(0.5);
-            pointer-events: none;
-        }
-
-        .envelope-wrapper.open .letter-preview {
-            transform: translateY(-45px);
-        }
-
-        @keyframes slideUpCard {
-            0% {
-                opacity: 0;
-                transform: translateY(30px) scale(0.95);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
-        }
-
-        .mission-card-reveal {
-            animation: slideUpCard 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-
-        ::-webkit-scrollbar {
-            width: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0A0A0A;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #D4AF37;
-            border-radius: 3px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Missioni 18° Compleanno</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+body{background:#0A0A0A;color:#F9F6EE;font-family:'Plus Jakarta Sans',sans-serif;background-image:radial-gradient(circle at 50% 0%,rgba(212,175,55,.15) 0%,#0A0A0A 70%);min-height:100vh}
+.font-serif{font-family:'Cinzel',serif}
+.gold-text{background:linear-gradient(135deg,#FFD700 0%,#D4AF37 50%,#FFF3B0 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.gold-bg{background:linear-gradient(135deg,#D4AF37 0%,#FFD700 50%,#B8860B 100%)}
+.envelope-wrap{perspective:1000px;width:100%;max-width:320px;height:200px;margin:0 auto;cursor:pointer;position:relative}
+.envelope{width:100%;height:100%;position:relative;background:linear-gradient(145deg,#1a1a1a,#0f0f0f);border:2px solid #D4AF37;border-radius:12px;box-shadow:0 15px 35px rgba(0,0,0,.8),0 0 25px rgba(212,175,55,.25)}
+.flap{position:absolute;top:0;left:0;width:100%;height:105px;background:linear-gradient(180deg,#242014 0%,#16140e 100%);clip-path:polygon(0 0,50% 100%,100% 0);border-top:2px solid #FFD700;transform-origin:top center;transition:transform .7s,z-index .3s;z-index:30}
+.pocket{position:absolute;bottom:0;left:0;width:100%;height:100%;background:linear-gradient(135deg,#171717 0%,#0d0d0d 100%);clip-path:polygon(0 100%,0 35%,50% 75%,100% 35%,100% 100%);border-radius:0 0 10px 10px;z-index:20}
+.seal{position:absolute;top:85px;left:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#FFD700,#B8860B);border:3px solid #FFF3B0;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-weight:800;font-size:1.2rem;color:#0A0A0A;z-index:40;transition:all .4s}
+.envelope-wrap.open .flap{transform:rotateX(180deg);z-index:5}
+.envelope-wrap.open .seal{opacity:0;transform:translate(-50%,-50%) scale(.5)}
+</style>
 </head>
-<body class="flex flex-col min-h-screen selection:bg-partyYellow selection:text-partyBlack">
+<body class="flex flex-col min-h-screen">
+<header class="sticky top-0 z-50 bg-[#0A0A0A]/90 backdrop-blur-md border-b border-[#D4AF37]/30 px-4 py-3">
+<div class="max-w-lg mx-auto flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-9 h-9 rounded-full gold-bg flex items-center justify-center text-black font-serif font-extrabold">18</div>
+<div><h1 class="font-serif text-sm font-bold gold-text">MISSIONI 18°</h1><p id="badge" class="text-[11px] text-gray-400">Seleziona il tuo nome</p></div>
+</div>
+<div class="flex gap-2">
+<button onclick="openModal('modal-lb')" class="px-3 py-1.5 rounded-full bg-[#141414] border border-[#D4AF37]/50 text-[#FFD700] text-xs font-semibold"><i class="fa-solid fa-trophy mr-1"></i>Podio</button>
+<button id="btn-out" onclick="logout()" class="hidden p-2 rounded-full bg-[#141414] border border-white/10 text-gray-400 text-xs"><i class="fa-solid fa-right-from-bracket"></i></button>
+</div>
+</div>
+</header>
 
-    <header class="sticky top-0 z-50 bg-partyBlack/90 backdrop-blur-md border-b border-partyGold/30 px-4 py-3">
-        <div class="max-w-lg mx-auto flex items-center justify-between">
-            <div class="flex items-center gap-2.5">
-                <div class="w-9 h-9 rounded-full gold-gradient-bg flex items-center justify-center text-partyBlack font-serif font-extrabold text-base shadow-md">
-                    18
-                </div>
-                <div>
-                    <h1 class="font-serif text-sm sm:text-base font-bold gold-gradient-text tracking-wider leading-tight">
-                        MISSIONI 18°
-                    </h1>
-                    <p id="header-guest-badge" class="text-[11px] text-gray-400">
-                        Seleziona il tuo nome
-                    </p>
-                </div>
-            </div>
+<main class="flex-1 w-full max-w-lg mx-auto px-4 py-6 flex flex-col justify-center">
+<section id="s-login" class="space-y-5">
+<div class="text-center space-y-2">
+<span class="inline-block px-3 py-1 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-[#FFD700] text-xs font-semibold uppercase">Sfida di Velocità (10 Missioni)</span>
+<h2 class="font-serif text-2xl font-bold text-white">Chi sei tra gli <span class="gold-text">Invitati</span>?</h2>
+<p class="text-xs text-gray-300">Scegli il tuo nome per aprire la busta e completare per primo le 10 foto!</p>
+</div>
+<input type="text" id="search" placeholder="Cerca il tuo nome..." oninput="renderGuests(this.value)" class="w-full bg-[#141414] border border-[#D4AF37]/40 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-[#FFD700]">
+<div id="grid" class="grid grid-cols-2 gap-2.5 max-h-[55vh] overflow-y-auto pr-1"></div>
+</section>
 
-            <div class="flex items-center gap-2">
-                <button type="button" onclick="openLeaderboardModal()" class="px-3 py-1.5 rounded-full bg-partyCard border border-partyGold/50 text-partyYellow text-xs font-semibold flex items-center gap-1.5 hover:bg-partyGold/20 transition active:scale-95">
-                    <i class="fa-solid fa-trophy"></i>
-                    <span>Podio</span>
-                </button>
-                <button type="button" id="btn-logout" onclick="logoutGuest()" class="hidden p-2 rounded-full bg-partyCard border border-white/10 text-gray-400 hover:text-white text-xs transition" title="Cambia invitato">
-                    <i class="fa-solid fa-right-from-bracket"></i>
-                </button>
-            </div>
-        </div>
-    </header>
+<section id="s-mission" class="hidden space-y-5">
+<div class="bg-[#141414] border border-[#D4AF37]/40 rounded-2xl p-4 space-y-2">
+<div class="flex justify-between text-xs"><span class="text-gray-300">Invitato: <strong id="m-name" class="text-[#FFD700]"></strong></span><span class="px-2 py-0.5 rounded-full bg-[#D4AF37]/20 text-[#D4AF37] font-bold">Missione <span id="m-num">1</span>/10</span></div>
+<div id="bars" class="grid grid-cols-10 gap-1"></div>
+</div>
+<div id="stage-env" class="py-6 text-center space-y-4">
+<p class="text-sm text-[#F3E5AB] animate-pulse"><i class="fa-solid fa-hand-pointer mr-1 text-[#FFD700]"></i>Tocca il sigillo dorato per aprire la busta!</p>
+<div id="env" class="envelope-wrap" onclick="openEnv()"><div class="envelope"><div class="flap"></div><div class="pocket"></div><div class="seal">18</div></div></div>
+</div>
+<div id="stage-card" class="hidden space-y-4">
+<div class="bg-[#FFFDF5] text-black rounded-2xl p-6 border-2 border-[#D4AF37] text-center space-y-2 shadow-xl">
+<span class="inline-block px-3 py-1 rounded-full bg-black text-[#FFD700] text-[11px] font-bold uppercase"><i class="fa-solid fa-camera mr-1"></i>Obiettivo #<span id="c-idx">1</span></span>
+<h3 id="m-text" class="font-serif text-lg font-bold leading-snug"></h3>
+<p class="text-xs text-gray-600 italic">Scatta la foto direttamente con la fotocamera live!</p>
+</div>
+<div class="bg-[#141414] border border-[#D4AF37]/40 rounded-2xl p-4 space-y-3">
+<div id="cam-box" class="hidden relative rounded-xl overflow-hidden border-2 border-[#D4AF37] bg-black">
+<video id="vid" autoplay playsinline muted class="w-full max-h-72 object-cover"></video>
+<button onclick="flipCam()" class="absolute top-2 right-2 bg-black/80 text-[#FFD700] border border-[#D4AF37]/60 w-9 h-9 rounded-full flex items-center justify-center"><i class="fa-solid fa-camera-rotate"></i></button>
+<div class="p-3 bg-black flex justify-center"><button onclick="snap()" class="w-14 h-14 rounded-full gold-bg border-4 border-white flex items-center justify-center text-black"><i class="fa-solid fa-camera text-xl"></i></button></div>
+</div>
+<div id="prev-box" class="hidden relative rounded-xl overflow-hidden border border-[#D4AF37]/50 bg-black">
+<img id="prev-img" class="w-full max-h-64 object-contain mx-auto">
+<button onclick="startCam()" class="absolute bottom-2 right-2 bg-black/85 text-[#FFD700] border border-[#D4AF37]/60 px-3 py-1 rounded-lg text-xs font-semibold"><i class="fa-solid fa-rotate-right mr-1"></i>Rifai</button>
+</div>
+<button id="btn-cam" onclick="startCam()" class="w-full py-3.5 rounded-xl gold-bg text-black font-bold text-sm flex items-center justify-center gap-2"><i class="fa-solid fa-video"></i>APRI FOTOCAMERA LIVE</button>
+<button id="btn-ok" onclick="saveMission()" class="hidden w-full py-3.5 rounded-xl bg-[#FFD700] text-black font-extrabold text-sm flex items-center justify-center gap-2"><i class="fa-solid fa-circle-check"></i>CONFERMA E SALVA FOTO</button>
+</div>
+</div>
+</section>
 
-    <main class="flex-1 w-full max-w-lg mx-auto px-4 py-6 flex flex-col justify-center">
+<section id="s-done" class="hidden space-y-5 text-center">
+<div class="bg-[#141414] border-2 border-[#D4AF37] rounded-2xl p-6 space-y-3">
+<div class="w-14 h-14 rounded-full gold-bg text-black flex items-center justify-center text-2xl mx-auto"><i class="fa-solid fa-trophy"></i></div>
+<h2 class="font-serif text-xl font-bold gold-text">Tutte le 10 Missioni Completate!</h2>
+<p class="text-xs text-gray-300">Grande <strong id="d-name" class="text-[#FFD700]"></strong>! Ecco la tua posizione:</p>
+<div class="bg-black/70 border border-[#D4AF37]/40 rounded-xl py-3"><span id="d-rank" class="font-serif text-2xl font-extrabold text-[#FFD700]">1° CLASSIFICATO</span></div>
+</div>
+<div class="bg-[#141414] border border-[#D4AF37]/40 rounded-2xl p-4 text-left space-y-2">
+<h3 class="font-serif text-sm font-bold text-[#FFD700] border-b border-[#D4AF37]/20 pb-2"><i class="fa-solid fa-medal mr-1"></i>Classifica Velocità</h3>
+<div id="lb-done" class="space-y-1.5 max-h-60 overflow-y-auto"></div>
+</div>
+</section>
+</main>
 
-        <!-- SELEZIONE INVITATO -->
-        <section id="screen-login" class="space-y-6">
-            <div class="text-center space-y-2">
-                <span class="inline-block px-3 py-1 rounded-full bg-partyGold/15 border border-partyGold/40 text-partyYellow text-xs font-semibold uppercase tracking-widest">
-                    Sfida di Velocità (10 Missioni)
-                </span>
-                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white">
-                    Chi sei tra gli <span class="gold-gradient-text">Invitati</span>?
-                </h2>
-                <p class="text-sm text-gray-300 max-w-sm mx-auto">
-                    Scegli il tuo nome dalla lista per aprire la tua busta e completare per primo le 10 sfide fotografiche!
-                </p>
-            </div>
+<footer class="py-3 px-4 border-t border-white/5 text-[11px] text-gray-500 flex justify-between max-w-lg mx-auto w-full">
+<span>18° Compleanno • Photo Challenge</span>
+<button onclick="openModal('modal-host')" class="text-[#D4AF37]/80 underline">Area Festeggiato</button>
+</footer>
 
-            <div class="relative">
-                <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-partyGold/70 text-sm"></i>
-                <input 
-                    type="text" 
-                    id="guest-search" 
-                    placeholder="Cerca il tuo nome..." 
-                    oninput="filterGuestList()"
-                    class="w-full bg-partyCard border border-partyGold/40 rounded-xl pl-10 pr-4 py-3 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-partyYellow transition"
-                >
-            </div>
+<div id="modal-lb" class="hidden fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4">
+<div class="bg-[#141414] border border-[#D4AF37] rounded-2xl w-full max-w-md max-h-[80vh] flex flex-col">
+<div class="p-3.5 border-b border-[#D4AF37]/30 flex justify-between items-center"><h3 class="font-serif font-bold gold-text"><i class="fa-solid fa-trophy text-[#FFD700] mr-1.5"></i>Podio Velocità</h3><button onclick="closeModal('modal-lb')" class="text-gray-400 px-2"><i class="fa-solid fa-xmark"></i></button></div>
+<div id="lb-modal" class="p-3.5 overflow-y-auto space-y-1.5 flex-1"></div>
+</div>
+</div>
 
-            <div id="guest-grid" class="grid grid-cols-2 gap-2.5 max-h-[52vh] overflow-y-auto pr-1">
-            </div>
-        </section>
+<div id="modal-host" class="hidden fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4">
+<div class="bg-[#141414] border border-[#D4AF37] rounded-2xl w-full max-w-md max-h-[85vh] flex flex-col">
+<div class="p-3.5 border-b border-[#D4AF37]/30 flex justify-between items-center"><h3 class="font-serif font-bold text-[#FFD700]">Area Festeggiato</h3><button onclick="closeModal('modal-host')" class="text-gray-400 px-2"><i class="fa-solid fa-xmark"></i></button></div>
+<div id="host-login" class="p-4 space-y-3">
+<p class="text-xs text-gray-300">Inserisci PIN festeggiato (<code class="text-[#FFD700]">1818</code>):</p>
+<input type="password" id="pin-in" placeholder="1818" class="w-full bg-black border border-[#D4AF37]/50 rounded-xl px-3 py-2 text-white text-center">
+<button onclick="checkPin()" class="w-full py-2.5 rounded-xl gold-bg text-black font-bold text-sm">Accedi</button>
+</div>
+<div id="host-panel" class="hidden p-4 space-y-3 overflow-y-auto flex-1">
+<div class="flex justify-between text-xs"><strong class="text-[#FFD700]">Galleria Foto Scattate</strong><span id="p-count" class="text-gray-400">0 foto</span></div>
+<div id="gallery" class="grid grid-cols-2 gap-2 max-h-60 overflow-y-auto bg-black/50 p-2 rounded-xl border border-[#D4AF37]/20"></div>
+<button onclick="resetAll()" class="w-full py-2.5 rounded-xl bg-red-900/70 border border-red-500/50 text-red-200 font-bold text-xs"><i class="fa-solid fa-trash mr-1"></i>AZZERA TUTTO</button>
+</div>
+</div>
+</div>
 
-        <!-- MISSIONE -->
-        <section id="screen-mission" class="hidden space-y-6">
-            <div class="bg-partyCard gold-border-glow rounded-2xl p-4 space-y-2.5">
-                <div class="flex justify-between items-center text-xs">
-                    <span class="text-gray-300 font-medium">
-                        Invitato: <strong id="mission-guest-name" class="text-partyYellow">---</strong>
-                    </span>
-                    <span class="px-2.5 py-0.5 rounded-full bg-partyGold/20 text-partyGold font-bold">
-                        Missione <span id="mission-number">1</span> di 10
-                    </span>
-                </div>
-                <div id="progress-bars" class="grid grid-cols-10 gap-1">
-                </div>
-            </div>
-
-            <div id="envelope-stage" class="py-4 text-center space-y-5">
-                <p class="text-sm text-partyGoldLight font-medium animate-pulse">
-                    <i class="fa-solid fa-hand-pointer mr-1.5 text-partyYellow"></i>
-                    Tocca il sigillo dorato per aprire la b
+<script>
+const MISSIONS=["Foto alla sala","Foto all'allestimento","Foto con Giorgia","Foto con nonna Maura","Foto con mamma Cristiana","Foto delle scarpe del festeggiato","Foto con un salatino","Foto con papà Mauro","Foto con zio Paolo","Foto con zia Anna","Foto con Giada","Foto con Emanuele","Foto con Giulia","Foto con Michelle","Foto con Carmelo","Foto con Noemi","Foto con Ester","Foto con Filippo","Foto con Marco","Foto con zia Elena","Foto con Daniele","Foto con Mattia","Foto con Aurora","Foto con zio Marco","Foto con Francesca","Foto con zia Elisa","Foto con zio Giorgio","Foto con Sofia","Foto con Alice","Foto con Antonella","Foto con Antonio","Foto con Luisa","Foto con Manuel","Foto con Alessandra","Foto con Andrea","Foto con Lele","Foto con il festeggiato","Foto con torta","Foto di una persona che scatta una foto","Foto di 2 persone che si abbracciano","Selfie di gruppo","Foto di una persona mentre beve","Foto del festeggiato e della sorella insieme"];
+const GUESTS=["Cristiana","Mauro","Giulia","Noemi","Ester","Filippo","Marco (1)","Giorgia","Michelle","Carmelo","Elena","Daniele","Mattia","Aurora","Marco (2)","Francesca","Elisa","Giorgio","Sofia","Paolo","Anna","Giada","Emanuele","Maura","Luisa","Marco (3)","Manuel","Antonio","Antonella","Alessandra","Andrea","Riccardo","Lele"];
+let cur=null,data={},photos=[],stream=null,facing="environment",snapData=null;
+GUESTS.forEach(n=>{try{data[n]=JSON.parse(localStorage.getItem('g18_'+n))||{name:n,c:0,t:null}}catch(e){data[n]={name:n,c:0,t:null}}});
+try{photos=JSON.parse(localStorage.getItem('p18_all'))||[]}catch(e){photos=[]}
+function get10(n){let h=0;for(let i=0;i<n.length;i++)h=n.charCodeAt(i)+((h<<5)-h);let list=MISSIONS.filter(m=>!m.toLowerCase().includes(n.split(' ')[0].toLowerCase())).sort((a,b)=>(Math.sin(h+a.length)*1e4%1)-(Math.sin(h+b.length)*1e4%1)).slice(0,9);list.splice(Math.abs(h)%10,0,"Foto con il festeggiato");return list}
+function show(id){['s-login','s-mission','s-done'].forEach(s=>document.getElementById(s).classList.add('hidden'));document.getElementById(id).classList.remove('hidden')}
+function renderGuests(f=""){const g=document.getElementById('grid');g.innerHTML="";GUESTS.filter(n=>n.toLowerCase().includes(f.toLowerCase())).forEach(n=>{let d=data[n],b=document.createElement('button');b.className="p-3 rounded-xl bg-[#141414] border border-[#D4AF37]/30 hover:border-[#FFD700] text-left flex justify-between items-center";b.onclick=()=>selectGuest(n);b.innerHTML=`<div><div class="font-bold text-sm text-white">${n}</div><div class="text-[11px] text-gray-400">${d.c}/10</div></div><div class="text-xs font-bold ${d.c>=10?'text-green-400':'text-[#D4AF37]'}">${d.c>=10?'✓':d.c+'/10'}</div>`;g.appendChild(b)})}
+function selectGuest(n){cur=n;document.getElementById('btn-out').classList.remove('hidden');updHead();data[cur].c>=10?showDone():prepMission(data[cur].c)}
+function logout(){cur=null;stopCam();document.getElementById('btn-out').classList.add('hidden');document.getElementById('badge').textContent="Seleziona il tuo nome";renderGuests();show('s-login')}
+function updHead(){let d=data[cur];document.getElementById('badge').textContent=`${cur} • ${d.c}/10`;document.getElementById('m-name').textContent=cur;document.getElementById('m-num').textContent=Math.min(d.c+1,10);const b=document.getElementById('bars');b.innerHTML="";for(let i=0;i<10;i++)b.innerHTML+=`<div class="h-1.5 rounded-full ${i<d.c?'bg-[#FFD700]':i===d.c?'bg-[#D4AF37]/60 animate-pulse':'bg-white/10'}"></div>`}
+function prepMission(idx){stopCam();snapData=null;document.getElementById('env').classList.remove('open');document.getElementById('stage-env').classList.remove('hidden');document.getElementById('stage-card').classList.add('hidden');document.getElementById('cam-box').classList.add('hidden');document.getElementById('prev-box').classList.add('hidden');document.getElementById('btn-cam').classList.remove('hidden');document.getElementById('btn-ok').classList.add('hidden');document.getElementById('c-idx').textContent=idx+1;document.getElementById('m-text').textContent=get10(cur)[idx];show('s-mission')}
+function openEnv(){const e=document.getElementById('env');if(e.classList.contains('open'))return;e.classList.add('open');setTimeout(()=>{document.getElementById('stage-env').classList.add('hidden');document.getElementById('stage-card').classList.remove('hidden')},750)}
+function stopCam(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
+async function startCam(){stopCam();document.getElementById('prev-box').classList.add('hidden');document.getElementById('btn-ok').classList.add('hidden');document.getElementById('btn-cam').classList.add('hidden');try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing},audio:false});document.getElementById('vid').srcObject=stream;document.getElementById('cam-box').classList.remove('hidden')}catch(e){alert("Attiva i permessi della fotocamera nel browser!");document.getElementById('btn-cam').classList.remove('hidden')}}
+function flipCam(){facing=facing==="environment"?"user":"environment";startCam()}
+function snap(){const v=document.getElementById('vid');if(!v.videoWidth)return;const c=document.createElement('canvas');let w=v.videoWidth,h=v.videoHeight,m=600;if(w>h&&w>m){h*=m/w;w=m}else if(h>m){w*=m/h;h=m}c.width=w;c.height=h;const x=c.getContext('2d');if(facing==="user"){x.translate(w,0);x.scale(-1,1)}x.drawImage(v,0,0,w,h);snapData=c.toDataURL('image/jpeg',.75);stopCam();document.getElementById('cam-box').classList.add('hidden');document.getElementById('prev-img').src=snapData;document.getElementById('prev-box').classList.remove('hidden');document.getElementById('btn-ok').classList.remove('hidden')}
+function saveMission(){if(!cur||!snapData)return;let d=data[cur],mTitle=get10(cur)[d.c];photos.push({g:cur,m:mTitle,img:snapData});d.c+=1;if(d.c>=10&&!d.t)d.t=Date.now();try{localStorage.setItem('g18_'+cur,JSON.stringify(d));localStorage.setItem('p18_all',JSON.stringify(photos))}catch(e){}updHead();renderLB();d.c>=10?showDone():prepMission(d.c)}
+function showDone(){document.getElementById('d-name').textContent=cur;let s=getSorted(),r=s.findIndex(x=>x.name===cur)+1;document.getElementById('d-rank').textContent=r+"° CLASSIFICATO";renderLB();show('s-done')}
+function getSorted(){return Object.values(data).sort((a,b)=>b.c!==a.c?b.c-a.c:(a.t&&b.t?a.t-b.t:a.t?-1:b.t?1:a.name.localeCompare(b.name)))}
+function renderLB(){let h=getSorted().map((x,i)=>`<div class="flex justify-between items-center px-3 py-2 rounded-lg ${x.name===cur?'bg-[#D4AF37]/20 border border-[#FFD700]':'bg-black/50'} text-xs"><span><strong class="text-[#FFD700] mr-1.5">${i+1}°</strong>${x.name}</span><span class="font-bold ${x.c>=10?'text-[#FFD700]':'text-gray-400'}">${x.c}/10</span></div>`).join('');document.getElementById('lb-done').innerHTML=h;document.getElementById('lb-modal').innerHTML=h}
+function openModal(id){if(id==='modal-lb')renderLB();if(id==='modal-host'){document.getElementById('host-login').classList.remove('hidden');document.getElementById('host-panel').classList.add('hidden');document.getElementById('pin-in').value=""}document.getElementById(id).classList.remove('hidden')}
+function closeModal(id){document.getElementById(id).classList.add('hidden')}
+function checkPin(){if(document.getElementById('pin-in').value==="1818"){document.getElementById('host-login').classList.add('hidden');document.getElementById('host-panel').classList.remove('hidden');document.getElementById('p-count').textContent=photos.length+" foto";document.getElementById('gallery').innerHTML=photos.length?photos.slice().reverse().map(p=>`<div class="bg-black/70 border border-[#D4AF37]/30 rounded-lg p-1.5"><img src="${p.img}" class="w-full aspect-square object-cover rounded"><div class="text-[11px] font-bold text-[#FFD700] truncate mt-1">${p.g}</div><div class="text-[9px] text-gray-300 truncate">${p.m}</div></div>`).join(''):'<p class="text-xs text-gray-500 col-span-2 text-center py-3">Nessuna foto.</p>'}else alert("PIN errato")}
+function resetAll(){GUESTS.forEach(n=>{data[n]={name:n,c:0,t:null};localStorage.removeItem('g18_'+n)});photos=[];localStorage.removeItem('p18_all');renderLB();checkPin();if(cur){updHead();prepMission(0)}alert("Azzerato!")}
+window.onload=()=>{renderGuests();renderLB()};
+</script>
+</body>
+</html>
