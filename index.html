@@ -22,107 +22,109 @@ body{background:#0A0A0A;color:#F9F6EE;font-family:'Plus Jakarta Sans',sans-serif
 </head>
 <body class="flex flex-col min-h-screen">
 <header class="sticky top-0 z-50 bg-[#0A0A0A]/95 border-b border-[#D4AF37]/30 px-4 py-3">
-  <div class="max-w-lg mx-auto flex items-center justify-between">
-    <div class="flex items-center gap-2">
-      <div class="w-9 h-9 rounded-full gold-bg flex items-center justify-center text-black font-serif font-extrabold">18</div>
-      <div><h1 class="font-serif text-sm font-bold gold-text">MISSIONI 18°</h1><p id="badge" class="text-[11px] text-gray-400">Scegli il tuo nome</p></div>
-    </div>
-    <div class="flex gap-2">
-      <button onclick="openModal('modal-lb')" class="px-3 py-1.5 rounded-full bg-[#141414] border border-[#D4AF37]/50 text-[#FFD700] text-xs font-semibold">Podio</button>
-      <button id="btn-out" onclick="logout()" class="hidden px-2.5 py-1.5 rounded-full bg-[#141414] border border-white/15 text-gray-300 text-xs">Esci</button>
-    </div>
-  </div>
+<div class="max-w-lg mx-auto flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-9 h-9 rounded-full gold-bg flex items-center justify-center text-black font-serif font-extrabold">18</div>
+<div><h1 class="font-serif text-sm font-bold gold-text">MISSIONI 18°</h1><p id="badge" class="text-[11px] text-gray-400">Scegli il tuo nome</p></div>
+</div>
+<div class="flex gap-2">
+<button onclick="openModal('modal-lb')" class="px-3 py-1.5 rounded-full bg-[#141414] border border-[#D4AF37]/50 text-[#FFD700] text-xs font-semibold">Podio</button>
+<button id="btn-out" onclick="logout()" class="hidden px-2.5 py-1.5 rounded-full bg-[#141414] border border-white/15 text-gray-300 text-xs">Esci</button>
+</div>
+</div>
 </header>
 <main class="flex-1 w-full max-w-lg mx-auto px-4 py-5 flex flex-col justify-center">
-  <section id="s-login" class="space-y-4">
-    <div class="text-center space-y-1">
-      <span class="inline-block px-3 py-1 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-[#FFD700] text-xs font-bold">SFIDA DI VELOCITÀ (10 MISSIONI)</span>
-      <h2 class="font-serif text-2xl font-bold text-white">Chi sei tra gli <span class="gold-text">Invitati</span>?</h2>
-      <p class="text-xs text-gray-300">Tocca il riquadro con il tuo nome e inserisci il tuo codice segreto!</p>
-    </div>
-    <div id="grid" class="grid grid-cols-2 gap-2.5"></div>
-  </section>
-  <section id="s-pin" class="hidden space-y-4">
-    <div class="bg-[#141414] border-2 border-[#D4AF37] rounded-2xl p-5 text-center space-y-4">
-      <h3 class="font-serif text-lg font-bold text-white">Ciao <span id="pin-name" class="text-[#FFD700]"></span>!</h3>
-      <p class="text-xs text-gray-300">Inserisci il codice segreto a 4 cifre del tuo biglietto:</p>
-      <input type="password" inputmode="numeric" maxlength="4" id="g-pin" placeholder="••••" class="w-full bg-black border border-[#D4AF37]/60 rounded-xl py-3 text-white text-center text-xl tracking-[0.5em]">
-      <p id="pin-err" class="hidden text-xs text-red-400 font-bold">Codice errato! Riprova.</p>
-      <div class="flex gap-2">
-        <button onclick="logout()" class="w-1/3 py-3 rounded-xl bg-white/10 text-gray-300 font-bold text-xs">Indietro</button>
-        <button onclick="verifyGuestPin()" class="w-2/3 py-3 rounded-xl gold-bg text-black font-extrabold text-xs">ENTRA</button>
-      </div>
-    </div>
-  </section>
-  <section id="s-mission" class="hidden space-y-4">
-    <div class="bg-[#141414] border border-[#D4AF37]/40 rounded-2xl p-3.5 space-y-2">
-      <div class="flex justify-between text-xs"><span class="text-gray-300">Invitato: <strong id="m-name" class="text-[#FFD700]"></strong></span><span class="px-2 py-0.5 rounded-full bg-[#D4AF37]/20 text-[#D4AF37] font-bold">Missione <span id="m-num">1</span>/10</span></div>
-      <div id="bars" class="grid grid-cols-10 gap-1"></div>
-    </div>
-    <div id="stage-env" class="py-6 text-center space-y-4">
-      <p class="text-sm text-[#F3E5AB]">Tocca il sigillo dorato 18 per aprire la busta!</p>
-      <div id="env" class="env-wrap" onclick="openEnv()"><div class="env"><div class="flap"></div><div class="pocket"></div><div class="seal">18</div></div></div>
-    </div>
-    <div id="stage-card" class="hidden space-y-4">
-      <div class="bg-[#FFFDF5] text-black rounded-2xl p-5 border-2 border-[#D4AF37] text-center space-y-2">
-        <span class="inline-block px-3 py-1 rounded-full bg-black text-[#FFD700] text-[11px] font-bold">OBIETTIVO #<span id="c-idx">1</span></span>
-        <h3 id="m-text" class="font-serif text-lg font-bold"></h3>
-        <div class="pt-1"><button id="btn-jolly" onclick="useJolly()" class="px-3.5 py-1.5 rounded-full bg-amber-200 border border-[#B8860B] text-black text-xs font-bold">USA JOLLY: CAMBIA MISSIONE (1 RIMASTO)</button></div>
-      </div>
-      <div class="bg-[#141414] border border-[#D4AF37]/40 rounded-2xl p-4 space-y-3">
-        <input type="file" id="cam-file" accept="image/*" capture="environment" class="hidden" onchange="onFile(event)">
-        <div id="cam-box" class="hidden relative rounded-xl overflow-hidden border-2 border-[#D4AF37] bg-black">
-          <video id="vid" autoplay playsinline muted class="w-full max-h-72 object-cover"></video>
-          <button onclick="flipCam()" class="absolute top-2 right-2 bg-black/80 text-[#FFD700] border border-[#D4AF37]/60 px-2.5 py-1 rounded-full text-xs">Gira</button>
-          <div class="p-3 bg-black flex justify-center"><button onclick="snap()" class="w-14 h-14 rounded-full gold-bg border-4 border-white text-black font-bold text-xs">SCATTA</button></div>
-        </div>
-        <div id="prev-box" class="hidden relative rounded-xl overflow-hidden border border-[#D4AF37]/50 bg-black">
-          <img id="prev-img" class="w-full max-h-64 object-contain mx-auto">
-          <button onclick="startCam()" class="absolute bottom-2 right-2 bg-black/85 text-[#FFD700] border border-[#D4AF37]/60 px-3 py-1 rounded-lg text-xs font-bold">Rifai</button>
-        </div>
-        <button id="btn-cam" onclick="startCam()" class="w-full py-3.5 rounded-xl gold-bg text-black font-bold text-sm">SCATTA LA FOTO</button>
-        <button id="btn-ok" onclick="saveMission()" class="hidden w-full py-3.5 rounded-xl bg-[#FFD700] text-black font-extrabold text-sm">CONFERMA E SALVA FOTO</button>
-      </div>
-    </div>
-  </section>
-  <section id="s-done" class="hidden space-y-4 text-center">
-    <div class="bg-[#141414] border-2 border-[#D4AF37] rounded-2xl p-5 space-y-2">
-      <h2 class="font-serif text-xl font-bold gold-text">Tutte le 10 Missioni Completate!</h2>
-      <p class="text-xs text-gray-300">Grande <strong id="d-name" class="text-[#FFD700]"></strong>!</p>
-      <div class="bg-black/70 border border-[#D4AF37]/40 rounded-xl py-3"><span id="d-rank" class="font-serif text-2xl font-extrabold text-[#FFD700]">1° CLASSIFICATO</span></div>
-    </div>
-    <div class="bg-[#141414] border border-[#D4AF37]/40 rounded-2xl p-4 text-left space-y-2">
-      <h3 class="font-serif text-sm font-bold text-[#FFD700] pb-1">Classifica Velocità</h3>
-      <div id="lb-done" class="space-y-1.5 max-h-60 overflow-y-auto"></div>
-    </div>
-  </section>
+<section id="s-login" class="space-y-4">
+<div class="text-center space-y-1">
+<span class="inline-block px-3 py-1 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-[#FFD700] text-xs font-bold">SFIDA DI VELOCITÀ (10 MISSIONI)</span>
+<h2 class="font-serif text-2xl font-bold text-white">Chi sei tra gli <span class="gold-text">Invitati</span>?</h2>
+<p class="text-xs text-gray-300">Tocca il riquadro con il tuo nome e inserisci il tuo codice segreto!</p>
+</div>
+<div id="grid" class="grid grid-cols-2 gap-2.5"></div>
+</section>
+<section id="s-pin" class="hidden space-y-4">
+<div class="bg-[#141414] border-2 border-[#D4AF37] rounded-2xl p-5 text-center space-y-4">
+<h3 class="font-serif text-lg font-bold text-white">Ciao <span id="pin-name" class="text-[#FFD700]"></span>!</h3>
+<p class="text-xs text-gray-300">Inserisci il codice segreto a 4 cifre del tuo biglietto:</p>
+<input type="password" inputmode="numeric" maxlength="4" id="g-pin" placeholder="••••" class="w-full bg-black border border-[#D4AF37]/60 rounded-xl py-3 text-white text-center text-xl tracking-[0.5em]">
+<p id="pin-err" class="hidden text-xs text-red-400 font-bold">Codice errato! Riprova.</p>
+<div class="flex gap-2">
+<button onclick="logout()" class="w-1/3 py-3 rounded-xl bg-white/10 text-gray-300 font-bold text-xs">Indietro</button>
+<button onclick="verifyGuestPin()" class="w-2/3 py-3 rounded-xl gold-bg text-black font-extrabold text-xs">ENTRA</button>
+</div>
+</div>
+</section>
+<section id="s-mission" class="hidden space-y-4">
+<div class="bg-[#141414] border border-[#D4AF37]/40 rounded-2xl p-3.5 space-y-2">
+<div class="flex justify-between text-xs"><span class="text-gray-300">Invitato: <strong id="m-name" class="text-[#FFD700]"></strong></span><span class="px-2 py-0.5 rounded-full bg-[#D4AF37]/20 text-[#D4AF37] font-bold">Missione <span id="m-num">1</span>/10</span></div>
+<div id="bars" class="grid grid-cols-10 gap-1"></div>
+</div>
+<div id="stage-env" class="py-6 text-center space-y-4">
+<p class="text-sm text-[#F3E5AB]">Tocca il sigillo dorato 18 per aprire la busta!</p>
+<div id="env" class="env-wrap" onclick="openEnv()"><div class="env"><div class="flap"></div><div class="pocket"></div><div class="seal">18</div></div></div>
+</div>
+<div id="stage-card" class="hidden space-y-4">
+<div class="bg-[#FFFDF5] text-black rounded-2xl p-5 border-2 border-[#D4AF37] text-center space-y-2">
+<span class="inline-block px-3 py-1 rounded-full bg-black text-[#FFD700] text-[11px] font-bold">OBIETTIVO #<span id="c-idx">1</span></span>
+<h3 id="m-text" class="font-serif text-lg font-bold"></h3>
+<div class="pt-1"><button id="btn-jolly" onclick="useJolly()" class="px-3.5 py-1.5 rounded-full bg-amber-200 border border-[#B8860B] text-black text-xs font-bold">USA JOLLY: CAMBIA MISSIONE (1 RIMASTO)</button></div>
+</div>
+<div class="bg-[#141414] border border-[#D4AF37]/40 rounded-2xl p-4 space-y-3">
+<input type="file" id="cam-file" accept="image/*" capture="environment" class="hidden" onchange="onFile(event)">
+<div id="cam-box" class="hidden relative rounded-xl overflow-hidden border-2 border-[#D4AF37] bg-black">
+<video id="vid" autoplay playsinline muted class="w-full max-h-72 object-cover"></video>
+<button onclick="flipCam()" class="absolute top-2 right-2 bg-black/80 text-[#FFD700] border border-[#D4AF37]/60 px-2.5 py-1 rounded-full text-xs">Gira</button>
+<div class="p-3 bg-black flex justify-center"><button onclick="snap()" class="w-14 h-14 rounded-full gold-bg border-4 border-white text-black font-bold text-xs">SCATTA</button></div>
+</div>
+<div id="prev-box" class="hidden relative rounded-xl overflow-hidden border border-[#D4AF37]/50 bg-black">
+<img id="prev-img" class="w-full max-h-64 object-contain mx-auto">
+<button onclick="startCam()" class="absolute bottom-2 right-2 bg-black/85 text-[#FFD700] border border-[#D4AF37]/60 px-3 py-1 rounded-lg text-xs font-bold">Rifai</button>
+</div>
+<button id="btn-cam" onclick="startCam()" class="w-full py-3.5 rounded-xl gold-bg text-black font-bold text-sm">SCATTA LA FOTO</button>
+<button id="btn-ok" onclick="saveMission()" class="hidden w-full py-3.5 rounded-xl bg-[#FFD700] text-black font-extrabold text-sm">CONFERMA E SALVA FOTO</button>
+</div>
+</div>
+</section>
+<section id="s-done" class="hidden space-y-4 text-center">
+<div class="bg-[#141414] border-2 border-[#D4AF37] rounded-2xl p-5 space-y-2">
+<h2 class="font-serif text-xl font-bold gold-text">Tutte le 10 Missioni Completate!</h2>
+<p class="text-xs text-gray-300">Grande <strong id="d-name" class="text-[#FFD700]"></strong>!</p>
+<div class="bg-black/70 border border-[#D4AF37]/40 rounded-xl py-3"><span id="d-rank" class="font-serif text-2xl font-extrabold text-[#FFD700]">1° CLASSIFICATO</span></div>
+</div>
+<div class="bg-[#141414] border border-[#D4AF37]/40 rounded-2xl p-4 text-left space-y-2">
+<h3 class="font-serif text-sm font-bold text-[#FFD700] pb-1">Classifica Velocità</h3>
+<div id="lb-done" class="space-y-1.5 max-h-60 overflow-y-auto"></div>
+</div>
+</section>
 </main>
 <footer class="py-3 px-4 border-t border-white/10 text-[11px] text-gray-500 flex justify-between max-w-lg mx-auto w-full">
-  <span>18° Compleanno</span><button onclick="openModal('modal-host')" class="text-[#D4AF37] underline">Area Festeggiato</button>
+<span>18° Compleanno</span><button onclick="openModal('modal-host')" class="text-[#D4AF37] underline">Area Festeggiato</button>
 </footer>
 <div id="modal-lb" class="hidden fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4">
-  <div class="bg-[#141414] border border-[#D4AF37] rounded-2xl w-full max-w-md max-h-[80vh] flex flex-col">
-    <div class="p-3.5 border-b border-[#D4AF37]/30 flex justify-between items-center"><h3 class="font-serif font-bold gold-text">Podio Velocità</h3><button onclick="closeModal('modal-lb')" class="text-gray-300 px-2 font-bold">X</button></div>
-    <div id="lb-modal" class="p-3.5 overflow-y-auto space-y-1.5 flex-1"></div>
-  </div>
+<div class="bg-[#141414] border border-[#D4AF37] rounded-2xl w-full max-w-md max-h-[80vh] flex flex-col">
+<div class="p-3.5 border-b border-[#D4AF37]/30 flex justify-between items-center"><h3 class="font-serif font-bold gold-text">Podio Velocità</h3><button onclick="closeModal('modal-lb')" class="text-gray-300 px-2 font-bold">X</button></div>
+<div id="lb-modal" class="p-3.5 overflow-y-auto space-y-1.5 flex-1"></div>
+</div>
 </div>
 <div id="modal-host" class="hidden fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4">
-  <div class="bg-[#141414] border border-[#D4AF37] rounded-2xl w-full max-w-md max-h-[85vh] flex flex-col">
-    <div class="p-3.5 border-b border-[#D4AF37]/30 flex justify-between items-center"><h3 class="font-serif font-bold text-[#FFD700]">Area Festeggiato</h3><button onclick="closeModal('modal-host')" class="text-gray-300 px-2 font-bold">X</button></div>
-    <div id="host-login" class="p-4 space-y-3">
-      <p class="text-xs text-gray-300">Inserisci il codice segreto:</p>
-      <input type="password" inputmode="numeric" id="pin-in" placeholder="••••••" class="w-full bg-black border border-[#D4AF37]/50 rounded-xl px-3 py-2.5 text-white text-center tracking-widest">
-      <button onclick="checkPin()" class="w-full py-2.5 rounded-xl gold-bg text-black font-bold text-sm">Accedi</button>
-    </div>
-    <div id="host-panel" class="hidden p-4 space-y-3 overflow-y-auto flex-1">
-      <div class="flex justify-between text-xs"><strong class="text-[#FFD700]">Galleria Foto</strong><span id="p-count" class="text-gray-400">0 foto</span></div>
-      <div id="gallery" class="grid grid-cols-2 gap-2 max-h-60 overflow-y-auto bg-black/50 p-2 rounded-xl"></div>
-      <button onclick="resetAll()" class="w-full py-2.5 rounded-xl bg-red-900 text-red-100 font-bold text-xs">AZZERA TUTTO</button>
-    </div>
-  </div>
+<div class="bg-[#141414] border border-[#D4AF37] rounded-2xl w-full max-w-md max-h-[85vh] flex flex-col">
+<div class="p-3.5 border-b border-[#D4AF37]/30 flex justify-between items-center"><h3 class="font-serif font-bold text-[#FFD700]">Area Festeggiato</h3><button onclick="closeModal('modal-host')" class="text-gray-300 px-2 font-bold">X</button></div>
+<div id="host-login" class="p-4 space-y-3">
+<p class="text-xs text-gray-300">Inserisci il codice segreto:</p>
+<input type="password" inputmode="numeric" id="pin-in" placeholder="••••••" class="w-full bg-black border border-[#D4AF37]/50 rounded-xl px-3 py-2.5 text-white text-center tracking-widest">
+<button onclick="checkPin()" class="w-full py-2.5 rounded-xl gold-bg text-black font-bold text-sm">Accedi</button>
+</div>
+<div id="host-panel" class="hidden p-4 space-y-3 overflow-y-auto flex-1">
+<div class="flex justify-between text-xs"><strong class="text-[#FFD700]">Galleria Foto</strong><span id="p-count" class="text-gray-400">0 foto</span></div>
+<div id="gallery" class="grid grid-cols-2 gap-2 max-h-60 overflow-y-auto bg-black/50 p-2 rounded-xl"></div>
+<button onclick="resetAll()" class="w-full py-2.5 rounded-xl bg-red-900 text-red-100 font-bold text-xs">AZZERA TUTTO</button>
+</div>
+</div>
 </div>
 <script>
-const MISSIONS=["Foto alla sala","Foto all'allestimento","Foto con Adelaide","Foto con Giorgia","Foto con nonna Maura","Foto con mamma Cristiana","Selfie con un salatino","Foto con papà Mauro","Foto con zio Paolo","Foto con zia Anna","Foto con Giada","Foto con Emanuele","Foto con Giulia","Foto con Michelle","Foto con Noemi","Foto con Ester","Foto con Filippo","Foto con Marco","Foto con zia Elena","Foto con Daniele","Foto con Mattia","Foto con Aurora","Foto con zio Marco","Foto con Francesca","Foto con zia Elisa","Foto con zio Giorgio","Foto con Sofia","Foto con Alice","Foto con Antonella","Foto con Antonio","Foto con Luisa","Foto con Manuel","Foto con torta","Foto con il festeggiato e la sorella in braccio","Foto del festeggiato che spegne la candelina","Foto dell'Alice in braccio allo zio Paolo","Foto di un invitato che beve","Foto di qualcuno che esce dal bagno","Foto a una decorazione di Natale"];
+const MISSIONS_L1=["Foto con Adelaide","Foto con Giorgia","Foto con nonna Maura","Foto con mamma Cristiana","Foto con papà Mauro","Foto con zio Paolo","Foto con zia Anna","Foto con Giada","Foto con Emanuele","Foto con Giulia","Foto con Michelle","Foto con Noemi","Foto con Ester","Foto con Filippo","Foto con Marco (amico)","Foto con zia Elena","Foto con Daniele","Foto con Mattia","Foto con Aurora","Foto con zio Marco","Foto con Francesca","Foto con zia Elisa","Foto con zio Giorgio","Foto con Sofia","Foto con Alice","Foto con Antonella","Foto con Antonio","Foto con Luisa","Foto con Manuel"];
+const MISSIONS_L2=["Foto alla sala","Foto all'allestimento","Selfie con un salatino","Foto con torta","Foto con il festeggiato e la sorella in braccio","Foto del festeggiato che spegne la candelina","Foto dell'Alice in braccio allo zio Paolo","Foto di un invitato che beve","Foto di qualcuno che esce dal bagno"];
+const MISSIONS=[...MISSIONS_L1,...MISSIONS_L2];
 const PINS={"Cristiana":"4829","Mauro":"7391","Giulia":"1946","Noemi":"8520","Ester":"3617","Filippo":"9402","Marco (amico)":"5183","Giorgia":"2764","Michelle":"6095","Carmelo":"8314","Elena":"4952","Daniele":"7108","Mattia":"3846","Aurora":"9271","Zio Marco":"1539","Francesca":"6480","Elisa":"2915","Giorgio":"8047","Sofia":"5362","Paolo":"9714","Anna":"3185","Giada":"6829","Emanuele":"4503","Maura":"7936","Luisa":"1648","Marco (amico-famiglia)":"8290","Manuel":"5713","Antonio":"2469","Antonella":"9038","Alessandra":"6371","Andrea":"4195","Riccardo":"7824","Lele":"3590","Adelaide":"8642"};
 const GUESTS=Object.keys(PINS);
 let cur=null,pending=null,data={},photos=[],stream=null,facing="environment",snapData=null;
@@ -132,8 +134,8 @@ function show(id){["s-login","s-pin","s-mission","s-done"].forEach(s=>document.g
 function renderGuests(){const g=document.getElementById("grid");g.innerHTML="";GUESTS.forEach(n=>{const r=data[n]||{c:0},d=r.c>=10;g.innerHTML+=`<button onclick="askPin('${n}')" class="p-3.5 rounded-xl bg-[#141414] border-2 ${d?'border-green-500/70':'border-[#D4AF37]/60'} hover:border-[#FFD700] text-center flex flex-col items-center justify-center gap-1 shadow-md transition active:scale-95"><span class="font-serif font-bold text-sm text-white">${n}</span><span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${d?'bg-green-900/50 text-green-400':'bg-[#D4AF37]/15 text-[#FFD700]'}">${d?'COMPLETATO':r.c+'/10 FOTO'}</span></button>`})}
 function askPin(n){pending=n;document.getElementById("pin-name").textContent=n;document.getElementById("g-pin").value="";document.getElementById("pin-err").classList.add("hidden");show("s-pin")}
 function verifyGuestPin(){if(document.getElementById("g-pin").value.trim()===PINS[pending]){sel(pending)}else{document.getElementById("pin-err").classList.remove("hidden")}}
-function selfMatch(n,m){const l=n.toLowerCase(),ml=m.toLowerCase();if(l==="zio marco")return ml.includes("zio marco");if(l.startsWith("marco"))return ml.includes("marco")&&!ml.includes("zio marco");return ml.includes(l)}
-function buildList(n){let p=MISSIONS.filter(m=>!selfMatch(n,m)).sort(()=>Math.random()-.5).slice(0,8);p.splice(Math.floor(Math.random()*9),0,"Foto con il festeggiato");p.push("Foto di gruppo del brindisi ufficiale con tutti bicchieri alzati");return p}
+function selfMatch(n,m){const l=n.toLowerCase(),ml=m.toLowerCase();if(l==="zio marco")return ml.includes("zio marco");if(l.startsWith("marco"))return ml.includes("marco (amico)")&&!ml.includes("zio marco");return ml.includes(l)}
+function buildList(n){const p1=MISSIONS_L1.filter(m=>!selfMatch(n,m)).sort(()=>Math.random()-.5).slice(0,5);const p2=MISSIONS_L2.filter(m=>!selfMatch(n,m)).sort(()=>Math.random()-.5).slice(0,3);let p=[...p1,...p2].sort(()=>Math.random()-.5);p.splice(Math.floor(Math.random()*9),0,"Foto con il festeggiato");p.push("Foto di gruppo del brindisi ufficiale con tutti bicchieri alzati");return p}
 function sel(n){cur=n;if(!data[n])data[n]={c:0,t:0,j:false,l:buildList(n)};save();document.getElementById("btn-out").classList.remove("hidden");upd()}
 function logout(){stopCam();cur=null;pending=null;document.getElementById("btn-out").classList.add("hidden");document.getElementById("badge").textContent="Scegli il tuo nome";renderGuests();show("s-login")}
 function upd(){const r=data[cur];document.getElementById("badge").textContent=`${cur} • ${r.c}/10`;if(r.c>=10){const s=sorted(),rk=s.findIndex(x=>x.n===cur)+1;document.getElementById("d-name").textContent=cur;document.getElementById("d-rank").textContent=rk+"° CLASSIFICATO";renderLb();show("s-done");return}document.getElementById("m-name").textContent=cur;document.getElementById("m-num").textContent=r.c+1;const b=document.getElementById("bars");b.innerHTML="";for(let i=0;i<10;i++)b.innerHTML+=`<div class="h-2 rounded-full ${i<r.c?'bg-[#FFD700]':i===r.c?'bg-[#D4AF37]/60':'bg-white/10'}"></div>`;snapData=null;stopCam();document.getElementById("env").classList.remove("open");document.getElementById("stage-env").classList.remove("hidden");document.getElementById("stage-card").classList.add("hidden");document.getElementById("prev-box").classList.add("hidden");document.getElementById("btn-cam").classList.remove("hidden");document.getElementById("btn-ok").classList.add("hidden");document.getElementById("c-idx").textContent=r.c+1;document.getElementById("m-text").textContent=r.l[r.c];const bj=document.getElementById("btn-jolly");if(!r.j&&r.c<9&&r.l[r.c]!=="Foto con il festeggiato")bj.classList.remove("hidden");else bj.classList.add("hidden");show("s-mission")}
@@ -154,4 +156,4 @@ function resetAll(){data={};photos=[];save();renderGuests();if(cur)sel(cur);clos
 load();renderGuests();
 </script>
 </body>
-</html
+</html>
