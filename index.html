@@ -1,9 +1,123 @@
-<!-- ... existing code ... -->
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Missioni 18° Compleanno</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+body{background:#0A0A0A;color:#F9F6EE;font-family:'Plus Jakarta Sans',sans-serif;background-image:radial-gradient(circle at 50% 0%,rgba(212,175,55,.16) 0%,#0A0A0A 70%);min-height:100vh}
+.font-serif{font-family:'Cinzel',serif}
+.gold-text{background:linear-gradient(135deg,#FFD700 0%,#D4AF37 50%,#FFF3B0 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.gold-bg{background:linear-gradient(135deg,#D4AF37 0%,#FFD700 50%,#B8860B 100%)}
+.gold-box{border:1px solid rgba(212,175,55,.4);box-shadow:0 0 20px rgba(212,175,55,.12)}
+.env-wrap{perspective:1000px;width:100%;max-width:320px;height:200px;margin:0 auto;cursor:pointer;position:relative}
+.env{width:100%;height:100%;position:relative;background:linear-gradient(145deg,#1a1a1a,#0f0f0f);border:2px solid #D4AF37;border-radius:12px;box-shadow:0 15px 35px rgba(0,0,0,.8)}
+.env-flap{position:absolute;top:0;left:0;width:100%;height:105px;background:linear-gradient(180deg,#242014 0%,#16140e 100%);clip-path:polygon(0 0,50% 100%,100% 0);border-top:2px solid #FFD700;transform-origin:top center;transition:transform .6s;z-index:30}
+.env-pocket{position:absolute;inset:0;background:linear-gradient(135deg,#171717 0%,#0d0d0d 100%);clip-path:polygon(0 100%,0 35%,50% 75%,100% 35%,100% 100%);border-radius:0 0 10px 10px;z-index:20}
+.wax-seal{position:absolute;top:85px;left:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#FFD700,#B8860B);border:3px solid #FFF3B0;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-weight:800;font-size:1.2rem;color:#0A0A0A;z-index:40;transition:.3s}
+.env-wrap.open .env-flap{transform:rotateX(180deg);z-index:5}
+.env-wrap.open .wax-seal{opacity:0;transform:translate(-50%,-50%) scale(.5)}
+</style>
+</head>
+<body class="flex flex-col min-h-screen">
+<header class="sticky top-0 z-40 bg-[#0A0A0A]/90 backdrop-blur border-b border-[#D4AF37]/30 px-4 py-3">
+<div class="max-w-lg mx-auto flex items-center justify-between">
+<div class="flex items-center gap-2.5"><div class="w-9 h-9 rounded-full gold-bg flex items-center justify-center text-black font-serif font-extrabold">18</div><div><h1 class="font-serif text-sm font-bold gold-text">MISSIONI 18°</h1><p id="badge" class="text-[11px] text-gray-400">Scegli il tuo nome</p></div></div>
+<div class="flex gap-2"><button onclick="openModal('modal-lb')" class="px-3 py-1.5 rounded-full bg-[#141414] border border-[#D4AF37]/50 text-[#FFD700] text-xs font-bold"><i class="fa-solid fa-trophy mr-1"></i>Podio</button><button id="btn-out" onclick="logout()" class="hidden p-2 rounded-full bg-[#141414] border border-white/10 text-gray-400 text-xs"><i class="fa-solid fa-right-from-bracket"></i></button></div>
+</div>
+</header>
+<main class="flex-1 w-full max-w-lg mx-auto px-4 py-5 flex flex-col justify-center">
+<section id="s-login" class="space-y-4">
+<div class="text-center space-y-1"><h2 class="font-serif text-2xl font-bold">Chi sei tra gli <span class="gold-text">Invitati</span>?</h2><p class="text-xs text-gray-400">20 sfide alternate (10 foto + 10 quiz su Davide). Vince chi fa meno errori!</p></div>
+<input id="search" oninput="renderGuests()" placeholder="Cerca il tuo nome..." class="w-full bg-[#141414] border border-[#D4AF37]/40 rounded-xl px-4 py-2.5 text-sm text-white">
+<div id="grid" class="grid grid-cols-2 gap-2 max-h-[56vh] overflow-y-auto pr-1"></div>
+</section>
+<section id="s-pin" class="hidden space-y-4">
+<div class="bg-[#141414] gold-box rounded-2xl p-6 text-center space-y-4">
+<div class="w-12 h-12 rounded-full gold-bg text-black flex items-center justify-center text-xl mx-auto"><i class="fa-solid fa-lock"></i></div>
+<div><h3 class="font-serif text-xl font-bold gold-text" id="pin-name">---</h3><p class="text-xs text-gray-400 mt-1">Inserisci il tuo PIN personale a 4 cifre</p></div>
+<input id="guest-pin-in" type="tel" maxlength="6" placeholder="••••" class="w-full bg-black border border-[#D4AF37]/50 rounded-xl p-3 text-center text-xl tracking-[0.4em] text-[#FFD700] font-bold">
+<p id="pin-err" class="hidden text-xs text-red-400 font-semibold">Codice errato! Riprova.</p>
+<div class="flex gap-2"><button onclick="show('s-login')" class="w-1/3 py-3 rounded-xl bg-white/10 text-xs font-bold">Indietro</button><button onclick="verifyGuestPin()" class="w-2/3 py-3 rounded-xl gold-bg text-black font-extrabold text-sm">ENTRA</button></div>
+</div>
+</section>
+<section id="s-mission" class="hidden space-y-5">
+<div class="bg-[#141414] gold-box rounded-2xl p-3.5 space-y-2">
+<div class="flex justify-between text-xs"><span>Invitato: <strong id="m-name" class="text-[#FFD700]"></strong></span><span class="text-[#D4AF37] font-bold">Sfida <span id="m-num">1</span>/20 • Errori: <span id="m-err" class="text-red-400">0</span></span></div>
+<div id="bars" class="grid grid-cols-20 gap-0.5"></div>
+</div>
+<div id="stage-env" class="py-3 text-center space-y-4">
+<p class="text-xs text-[#F3E5AB] animate-pulse"><i class="fa-solid fa-hand-pointer mr-1 text-[#FFD700]"></i>Tocca il sigillo per aprire la busta!</p>
+<div id="env" class="env-wrap" onclick="openEnv()"><div class="env"><div class="env-flap"></div><div class="env-pocket"></div><div class="wax-seal">18</div></div></div>
+</div>
+<div id="stage-card" class="hidden space-y-4">
+<div class="bg-[#FFFDF5] text-black rounded-2xl p-5 border-2 border-[#D4AF37] text-center space-y-2 shadow-xl">
+<span id="c-badge" class="inline-block px-3 py-0.5 rounded-full bg-black text-[#FFD700] text-[10px] font-bold uppercase">SFIDA #1</span>
+<h3 id="m-text" class="font-serif text-lg font-bold leading-snug">---</h3>
+</div>
+<div id="photo-panel" class="bg-[#141414] gold-box rounded-2xl p-4 space-y-3">
+<video id="cam-video" autoplay playsinline class="hidden w-full max-h-64 rounded-xl border border-[#D4AF37] object-cover bg-black"></video>
+<div id="prev-box" class="hidden relative rounded-xl overflow-hidden border border-[#D4AF37]"><img id="prev-img" class="w-full max-h-64 object-contain bg-black"><button onclick="startCam()" class="absolute bottom-2 right-2 bg-black/80 text-[#FFD700] border border-[#D4AF37] px-2.5 py-1 rounded text-xs">Rifai</button></div>
+<input type="file" id="file-in" accept="image/*" capture="environment" class="hidden" onchange="onFile(event)">
+<button id="btn-cam" onclick="startCam()" class="w-full py-3.5 rounded-xl gold-bg text-black font-extrabold text-sm"><i class="fa-solid fa-camera mr-2"></i>SCATTA FOTO</button>
+<button id="btn-snap" onclick="takeSnap()" class="hidden w-full py-3.5 rounded-xl bg-[#FFD700] text-black font-extrabold text-sm"><i class="fa-solid fa-circle-dot mr-2"></i>CATTURA ORA</button>
+<button id="btn-ok" onclick="completePhoto()" class="hidden w-full py-3.5 rounded-xl bg-green-500 text-black font-extrabold text-sm"><i class="fa-solid fa-check mr-2"></i>CONFERMA FOTO</button>
+<button id="btn-jolly" onclick="useJolly()" class="w-full py-2 rounded-xl bg-white/5 border border-[#D4AF37]/40 text-[#F3E5AB] text-xs font-semibold"><i class="fa-solid fa-shuffle mr-1 text-[#FFD700]"></i>Usa Jolly: Cambia Foto (1 disp.)</button>
+</div>
+<div id="quiz-panel" class="hidden bg-[#141414] gold-box rounded-2xl p-4 space-y-2.5">
+<div id="quiz-opts" class="grid grid-cols-1 gap-2"></div>
+<p id="quiz-msg" class="hidden text-center text-xs font-bold text-red-400 pt-1">Risposta sbagliata! +1 errore. Riprova!</p>
+</div>
+</div>
+</section>
+<section id="s-done" class="hidden space-y-5 text-center">
+<div class="bg-[#141414] border-2 border-[#D4AF37] rounded-2xl p-6 space-y-3">
+<div class="w-14 h-14 rounded-full gold-bg text-black flex items-center justify-center text-2xl mx-auto"><i class="fa-solid fa-champagne-glasses"></i></div>
+<h2 class="font-serif text-2xl font-bold gold-text">Sfide Completate!</h2>
+<p class="text-xs text-gray-300">Grande <strong id="d-name" class="text-[#FFD700]"></strong>! Hai finito tutte e 20 le sfide con <strong id="d-err" class="text-red-400">0</strong> errori!</p>
+<div class="bg-black/60 border border-[#D4AF37]/40 rounded-xl py-3"><span class="text-[11px] text-gray-400 block">POSIZIONE ATTUALE</span><span id="d-rank" class="font-serif text-2xl font-extrabold text-[#FFD700]">1°</span></div>
+</div>
+<div class="bg-[#141414] gold-box rounded-2xl p-4 text-left space-y-2"><h3 class="font-serif text-sm font-bold text-[#FFD700]">Classifica Live</h3><div id="lb-done" class="space-y-1.5 max-h-60 overflow-y-auto"></div></div>
+</section>
+</main>
+<footer class="py-3 px-4 border-t border-white/5 text-[11px] text-gray-500 flex justify-between max-w-lg mx-auto w-full"><span>18° Compleanno Davide</span><button onclick="openModal('modal-host')" class="text-[#D4AF37] underline">Area Festeggiato</button></footer>
+<div id="modal-lb" class="hidden fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4"><div class="bg-[#141414] border border-[#D4AF37] rounded-2xl w-full max-w-md max-h-[80vh] flex flex-col"><div class="p-4 border-b border-[#D4AF37]/30 flex justify-between items-center"><h3 class="font-serif font-bold gold-text">Podio & Classifica</h3><button onclick="closeModal('modal-lb')" class="text-gray-400"><i class="fa-solid fa-xmark"></i></button></div><div id="lb-modal" class="p-4 overflow-y-auto space-y-1.5"></div></div></div>
+<div id="modal-host" class="hidden fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4"><div class="bg-[#141414] border border-[#D4AF37] rounded-2xl w-full max-w-md max-h-[85vh] flex flex-col p-4 space-y-3"><div class="flex justify-between items-center border-b border-[#D4AF37]/30 pb-2"><h3 class="font-serif font-bold text-[#FFD700]">Area Festeggiato</h3><button onclick="closeModal('modal-host')" class="text-gray-400"><i class="fa-solid fa-xmark"></i></button></div><div id="host-login" class="space-y-3"><input id="pin-in" type="password" placeholder="Codice festeggiato" class="w-full bg-black border border-[#D4AF37]/50 rounded-xl p-2.5 text-center text-white"><button onclick="checkPin()" class="w-full py-2.5 rounded-xl gold-bg text-black font-bold text-sm">Entra</button></div><div id="host-panel" class="hidden flex-1 overflow-y-auto space-y-3"><div class="flex justify-between items-center"><span class="text-xs text-gray-300">Galleria Foto (<span id="p-count">0</span>)</span><button onclick="resetAll()" class="px-2.5 py-1 rounded bg-red-900/70 text-red-200 text-[11px] font-bold">Azzera Gioco</button></div><div id="gallery" class="grid grid-cols-2 gap-2"></div></div></div></div>
+<script>
+const PINS={"Cristiana":"4829","Mauro":"7391","Giulia":"1946","Noemi":"8520","Ester":"3617","Marco (amico)":"5183","Giorgia":"2764","Michelle":"6095","Carmelo":"8314","Elena":"4952","Daniele":"7108","Mattia":"3846","Aurora":"9271","Zio Marco":"1539","Francesca":"6480","Elisa":"2915","Giorgio":"8047","Sofia":"5362","Paolo":"9714","Anna":"3185","Giada":"6829","Emanuele":"4503","Maura":"7936","Luisa":"1648","Marco (amico-famiglia)":"8290","Manuel":"5713","Antonio":"2469","Antonella":"9038","Alessandra":"6371","Andrea":"4195","Riccardo":"7824","Lele":"3590","Adelaide":"8642","Andrea (Caorle)":"6248","Aurora (Caorle)":"7519","Rudi":"3094","Romina":"8472","Gioele":"5926"};
+const GUESTS=Object.keys(PINS),FINAL_M="Foto di gruppo del brindisi ufficiale con tutti bicchieri alzati";
+const LV1=["Foto con Adelaide","Foto con Giorgia","Foto con nonna Maura","Foto con mamma Cristiana","Foto con papà Mauro","Foto con zio Paolo","Foto con zia Anna","Foto con Giada","Foto con Emanuele","Foto con Giulia","Foto con Michelle","Foto con Noemi","Foto con Ester","Foto con Marco (amico)","Foto con zia Elena","Foto con Daniele","Foto con Mattia","Foto con Aurora","Foto con zio Marco","Foto con Francesca","Foto con zia Elisa","Foto con zio Giorgio","Foto con Sofia","Foto con Alice","Foto con Antonella","Foto con Antonio","Foto con Luisa","Foto con Manuel","Foto con Andrea (Caorle)","Foto con Aurora (Caorle)","Foto con Rudi","Foto con Romina","Foto con Gioele"];
+const LV2=["Foto alla sala","Foto all'allestimento","Selfie con un salatino","Foto con torta","Foto con il festeggiato e la sorella in braccio","Foto del festeggiato che spegne la candelina","Foto dell'Alice in braccio allo zio Paolo","Foto di un invitato che beve","Foto di qualcuno che esce dal bagno"];
+const QUIZ=[{q:"Qual è il colore preferito di Davide?",o:["A - Blu","B - Giallo","C - Arancione","D - Nero"],a:1},{q:"Quale sport ha praticato Davide?",o:["A - Sub","B - Calcio","C - Basket","D - Tennis"],a:0},{q:"Da quando Davide è volontario della CRI?",o:["A - 2022","B - 2023","C - 2024","D - 2025"],a:1},{q:"Qual è la bevanda preferita di Davide?",o:["A - Tè al limone","B - Tè alla pesca","C - Chinotto","D - Fanta"],a:2},{q:"Qual è il luogo preferito del mare di Davide?",o:["A - Rimini","B - Riccione","C - Caorle","D - Livorno"],a:2},{q:"Qual è la stagione preferita di Davide?",o:["A - Autunno","B - Inverno","C - Primavera","D - Estate"],a:1},{q:"Qual è il luogo preferito della montagna di Davide?",o:["A - Aosta","B - Antrona","C - Druogno","D - Malesco"],a:2},{q:"Qual è il numero di scarpe di Davide?",o:["A - 42","B - 43","C - 44","D - 45"],a:1},{q:"Quale indirizzo ha frequentato alle superiori?",o:["A - Scientifico","B - Linguistico","C - Alberghiero","D - Socio sanitario"],a:3},{q:"Qual è il lavoro dei sogni di Davide?",o:["A - Balloon artist","B - Event planner","C - Medico","D - Carrozziere"],a:0}];
+let data=JSON.parse(localStorage.getItem("m18_v4")||"{}"),photos=JSON.parse(localStorage.getItem("p18_v4")||"[]"),cur=null,pendingGuest=null,stream=null,snapData=null;
+const shuf=a=>[...a].sort(()=>Math.random()-.5);
+function save(){localStorage.setItem("m18_v4",JSON.stringify(data));localStorage.setItem("p18_v4",JSON.stringify(photos))}
+function getGuestData(g){if(!data[g]||!data[g].l||data[g].l.length!==20){const selfEx=m=>m.toLowerCase().includes(g.toLowerCase())&&(g!=="Marco (amico)"||!m.includes("zio"))&&(g!=="Zio Marco"||m.includes("zio"));const p1=shuf(LV1.filter(m=>!selfEx(m))).slice(0,5),p2=shuf(LV2).slice(0,3),f9=shuf(["Foto con il festeggiato",...p1,...p2]),qz=shuf(QUIZ),mix=[];for(let i=0;i<9;i++){mix.push({type:"photo",text:f9[i]});mix.push({type:"quiz",...qz[i]})}mix.push({type:"quiz",...qz[9]});mix.push({type:"photo",text:FINAL_M});data[g]={l:mix,c:0,e:0,j:false,t:0};save()}return data[g]}
+function show(id){["s-login","s-pin","s-mission","s-done"].forEach(x=>document.getElementById(x).classList.add("hidden"));document.getElementById(id).classList.remove("hidden")}
+function renderGuests(){const q=document.getElementById("search").value.toLowerCase();document.getElementById("grid").innerHTML=GUESTS.filter(g=>g.toLowerCase().includes(q)).map(g=>{const r=data[g]||{c:0,e:0};return`<button onclick="askPin('${g}')" class="p-3 rounded-xl bg-[#141414] border border-[#D4AF37]/30 hover:border-[#FFD700] text-left flex justify-between items-center"><div><div class="font-bold text-xs text-white">${g}</div><div class="text-[10px] text-gray-400">${r.c}/20 • ${r.e||0} err</div></div><span class="text-xs font-bold text-[#FFD700]">${r.c>=20?'✓':'<i class="fa-solid fa-lock text-[10px]"></i>'}</span></button>`}).join("")}
+function askPin(g){pendingGuest=g;document.getElementById("pin-name").textContent=g;document.getElementById("guest-pin-in").value="";document.getElementById("pin-err").classList.add("hidden");show("s-pin")}
+function verifyGuestPin(){const v=document.getElementById("guest-pin-in").value.trim();if(v===PINS[pendingGuest]||v==="161208"){cur=pendingGuest;getGuestData(cur);document.getElementById("btn-out").classList.remove("hidden");upd()}else document.getElementById("pin-err").classList.remove("hidden")}
+function logout(){stopCam();cur=null;document.getElementById("btn-out").classList.add("hidden");document.getElementById("badge").textContent="Scegli il tuo nome";renderGuests();show("s-login")}
 function upd(){const r=data[cur];r.e=r.e||0;document.getElementById("badge").textContent=`${cur} • ${r.c}/20 • ${r.e} err`;if(r.c>=20){const s=sorted(),rk=s.findIndex(x=>x.n===cur)+1;document.getElementById("d-name").textContent=cur;document.getElementById("d-err").textContent=r.e;document.getElementById("d-rank").textContent=rk+"° CLASSIFICATO";renderLb();show("s-done");confetti();return}document.getElementById("m-name").textContent=cur;document.getElementById("m-num").textContent=r.c+1;document.getElementById("m-err").textContent=r.e;let bh="";for(let i=0;i<20;i++)bh+=`<div class="h-1.5 rounded-full ${i<r.c?'bg-[#FFD700]':i===r.c?'bg-[#D4AF37]/60':'bg-white/10'}"></div>`;document.getElementById("bars").innerHTML=bh;snapData=null;stopCam();document.getElementById("env").classList.remove("open");document.getElementById("stage-env").classList.remove("hidden");document.getElementById("stage-card").classList.add("hidden");const it=r.l[r.c];document.getElementById("c-badge").textContent=(it.type==="photo"?"FOTO #":"QUIZ SU DAVIDE #")+(r.c+1);document.getElementById("m-text").textContent=it.type==="photo"?it.text:it.q;const bj=document.getElementById("btn-jolly");if(it.type==="photo"){document.getElementById("photo-panel").classList.remove("hidden");document.getElementById("quiz-panel").classList.add("hidden");document.getElementById("prev-box").classList.add("hidden");document.getElementById("btn-cam").classList.remove("hidden");document.getElementById("btn-ok").classList.add("hidden");bj.classList.toggle("hidden",r.j||r.c>=18||it.text==="Foto con il festeggiato")}else{document.getElementById("photo-panel").classList.add("hidden");document.getElementById("quiz-panel").classList.remove("hidden");bj.classList.add("hidden");document.getElementById("quiz-msg").classList.add("hidden");document.getElementById("quiz-opts").innerHTML=it.o.map((opt,idx)=>`<button id="qopt-${idx}" onclick="ansQuiz(${idx})" class="w-full p-3 rounded-xl bg-black border border-[#D4AF37]/50 hover:border-[#FFD700] text-left text-xs font-bold text-white transition active:scale-95">${opt}</button>`).join("")}show("s-mission")}
 function confetti(){const cv=document.createElement("canvas");cv.style="position:fixed;inset:0;pointer-events:none;z-index:99";cv.width=innerWidth;cv.height=innerHeight;document.body.appendChild(cv);const cx=cv.getContext("2d"),cols=["#FFD700","#D4AF37","#FFF3B0","#111"],ps=Array.from({length:85},()=>({x:Math.random()*cv.width,y:-20-Math.random()*200,w:6+Math.random()*6,h:10+Math.random()*8,vy:2+Math.random()*4,vx:(Math.random()-.5)*3,r:Math.random()*6,c:cols[Math.floor(Math.random()*4)]}));let f=0;(function loop(){cx.clearRect(0,0,cv.width,cv.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.r+=.08;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore()});if(++f<150)requestAnimationFrame(loop);else cv.remove()})()}
-<!-- ... existing code ... -->
+function ansQuiz(idx){const r=data[cur],it=r.l[r.c],btn=document.getElementById("qopt-"+idx);if(idx===it.a){btn.className="w-full p-3 rounded-xl bg-green-500 text-black text-left text-xs font-extrabold";setTimeout(()=>{r.c++;if(r.c===20)r.t=Date.now();save();upd()},450)}else{r.e=(r.e||0)+1;save();document.getElementById("m-err").textContent=r.e;document.getElementById("badge").textContent=`${cur} • ${r.c}/20 • ${r.e} err`;btn.disabled=true;btn.className="w-full p-3 rounded-xl bg-red-900/60 border border-red-500 text-left text-xs font-bold text-red-200 opacity-60";document.getElementById("quiz-msg").classList.remove("hidden")}}
+function openEnv(){const e=document.getElementById("env");if(e.classList.contains("open"))return;e.classList.add("open");setTimeout(()=>{document.getElementById("stage-env").classList.add("hidden");document.getElementById("stage-card").classList.remove("hidden")},650)}
+async function startCam(){snapData=null;document.getElementById("prev-box").classList.add("hidden");document.getElementById("btn-ok").classList.add("hidden");try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"},audio:false});const v=document.getElementById("cam-video");v.srcObject=stream;v.classList.remove("hidden");document.getElementById("btn-cam").classList.add("hidden");document.getElementById("btn-snap").classList.remove("hidden")}catch(e){document.getElementById("file-in").click()}}
+function stopCam(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}document.getElementById("cam-video").classList.add("hidden");document.getElementById("btn-snap").classList.add("hidden")}
+function takeSnap(){const v=document.getElementById("cam-video"),c=document.createElement("canvas");c.width=640;c.height=Math.round(640*(v.videoHeight/v.videoWidth||.75));c.getContext("2d").drawImage(v,0,0,c.width,c.height);snapData=c.toDataURL("image/jpeg",.7);stopCam();showPrev()}
+function onFile(ev){const f=ev.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=e=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas"),s=Math.min(1,640/im.width);c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);snapData=c.toDataURL("image/jpeg",.7);showPrev()};im.src=e.target.result};rd.readAsDataURL(f)}
+function showPrev(){document.getElementById("prev-img").src=snapData;document.getElementById("prev-box").classList.remove("hidden");document.getElementById("btn-cam").classList.add("hidden");document.getElementById("btn-ok").classList.remove("hidden")}
+function completePhoto(){if(!snapData)return;const r=data[cur];photos.unshift({g:cur,m:r.l[r.c].text,img:snapData});if(photos.length>150)photos.pop();r.c++;if(r.c===20)r.t=Date.now();save();upd()}
+function useJolly(){const r=data[cur];if(r.j||r.c>=18||r.l[r.c].type!=="photo")return;const used=r.l.filter(x=>x.type==="photo").map(x=>x.text),pool=[...LV1,...LV2].filter(m=>!used.includes(m)&&!m.toLowerCase().includes(cur.toLowerCase()));if(pool.length){r.l[r.c].text=pool[Math.floor(Math.random()*pool.length)];r.j=true;save();upd()}}
+function sorted(){return GUESTS.map(n=>({n,c:(data[n]?.c)||0,e:(data[n]?.e)||0,t:(data[n]?.t)||9e15})).sort((a,b)=>(b.c-a.c)||(a.e-b.e)||(a.t-b.t))}
+function renderLb(){const h=sorted().map((x,i)=>`<div class="flex justify-between items-center px-3 py-2 rounded-lg ${x.n===cur?'bg-[#D4AF37]/20 border border-[#FFD700]':'bg-black/50'} text-xs"><span><strong class="text-[#FFD700] mr-1.5">${i+1}°</strong>${x.n}</span><span class="font-bold text-gray-300">${x.c}/20 • <span class="text-red-400">${x.e} err</span></span></div>`).join("");document.getElementById("lb-modal").innerHTML=h;document.getElementById("lb-done").innerHTML=h}
 function openModal(id){if(id==="modal-lb")renderLb();if(id==="modal-host"){document.getElementById("host-login").classList.remove("hidden");document.getElementById("host-panel").classList.add("hidden");document.getElementById("pin-in").value=""}document.getElementById(id).classList.remove("hidden")}
 function closeModal(id){document.getElementById(id).classList.add("hidden")}
 function checkPin(){if(document.getElementById("pin-in").value==="161208"){document.getElementById("host-login").classList.add("hidden");document.getElementById("host-panel").classList.remove("hidden");document.getElementById("p-count").textContent=photos.length+" foto";document.getElementById("gallery").innerHTML=photos.map((p,i)=>`<div class="bg-black p-1.5 rounded-lg border border-[#D4AF37]/30 flex flex-col justify-between"><img src="${p.img}" class="w-full h-24 object-cover rounded"><p class="text-[10px] text-[#FFD700] font-bold truncate mt-1">${p.g}</p><p class="text-[9px] text-gray-400 truncate mb-1">${p.m}</p><a href="${p.img}" download="18Davide_${p.g.replace(/\s+/g,'_')}_${i+1}.jpg" class="block text-center py-1 rounded bg-[#D4AF37] text-black font-extrabold text-[10px]">Scarica</a></div>`).join("")}}
 function resetAll(){data={};photos=[];save();renderGuests();if(cur)sel(cur);closeModal("modal-host")}
-<!-- ... existing code ... -->
+renderGuests();
+</script>
+</body>
+</html>
